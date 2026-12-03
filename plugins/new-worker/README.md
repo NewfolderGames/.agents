@@ -8,7 +8,10 @@ IntelliJ IDE MCP escalation, and read-only repository scouting.
 
 - `ripgrep` (`rg`) for fast text search
 - `python3` for batch scripts and `scripts/scout_prescan.py`
-- Optional: JetBrains IDE with MCP server enabled (`idea` or `jetbrains_air_ide`) when using `new::tools-intellij`
+- Optional: IDE MCP servers for `new::tools-ide`:
+  - Built-in JetBrains IDE MCP server (`idea` or `jetbrains_air_ide`)
+  - `intellij-index`: requires the [IDE Index MCP Server](https://plugins.jetbrains.com/plugin/29174-ide-index-mcp-server) plugin
+  - `intellij-debugger`: requires the [Debugger MCP Server](https://plugins.jetbrains.com/plugin/29233-debugger-mcp-server) plugin
 
 ## Contents
 
@@ -25,7 +28,7 @@ IntelliJ IDE MCP escalation, and read-only repository scouting.
 | `skills/ask/`                    | `new::ask`: Explicit-activation questioning workflow for multi-round planning interrogation and configurable execution check-ins                                |
 | `skills/code/`                   | `new::code`: Project-first coding workflow for skeleton-first stubs, deletable architecture, caller-focused errors, tests, and native doc comments plus disclosed `references/` (`untangling.md`, `error-design.md`, `doc-comments.md`, `language-conventions.md`, `examples.md`) |
 | `skills/docs/`                   | `new::docs`: Practical Software STE and anti-compression readability rules plus `references/` for slop substitutions, templates, and Korean                     |
-| `skills/tools-intellij/`         | `new::tools-intellij`: IntelliJ IDE MCP escalation rules and language-specific reference guides (`tools-reference.md`, JVM, Go, Python, PHP, SQL, CMake/native) |
+| `skills/tools-ide/`              | `new::tools-ide`: IDE MCP router skill and disclosed server guides (`idea-index.md`, `idea-debug.md`, `idea.md`, plus `idea/` language and domain references) |
 
 ## Multi-Harness Setup
 

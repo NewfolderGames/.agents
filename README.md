@@ -7,7 +7,7 @@ each plugin can be enabled or installed independently.
 
 | Plugin                | Path                                                              | Scope                                                                                                                | Bundled Skills & Subagents                                                                        |
 |-----------------------|-------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
-| **new-worker**        | [plugins/new-worker/](plugins/new-worker/README.md)               | Core safety gates, Mode 1 chat flow, incremental Git hygiene, project-first coding defaults, documentation, IDE escalation, and repo scouting | `new::ask`, `new::code`, `new::docs`, `new::tools-intellij`, `new::project-scout`, `new::project-scout-worker` |
+| **new-worker**        | [plugins/new-worker/](plugins/new-worker/README.md)               | Core safety gates, Mode 1 chat flow, incremental Git hygiene, project-first coding defaults, documentation, IDE escalation, and repo scouting | `new::ask`, `new::code`, `new::docs`, `new::tools-ide`, `new::project-scout`, `new::project-scout-worker` |
 | **new-personal**      | [plugins/new-personal/](plugins/new-personal/README.md)           | Empty placeholder reserved for future personal engineering overrides and skills                                                               | None (empty for now)                                                                                           |
 | **new-framework-web** | [plugins/new-framework-web/](plugins/new-framework-web/README.md) | Web frontend framework and stylesheet conventions                                                                    | `new::rscss`                                                                                      |
 | **new-learning**      | [plugins/new-learning/](plugins/new-learning/README.md)           | Self-learning DIY coaching (`guide` and `active` Socratic pair-coding modes)                                         | `new::learning-diy`                                                                               |
@@ -48,7 +48,10 @@ OpenCode).
 - `ripgrep` (`rg`) for fast text search
 - `python3` for batch scripts, structural analysis, and `plugins/new-worker/scripts/scout_prescan.py`
 - `pnpm` as the default Node.js package manager when a project lockfile does not specify one
-- Optional: JetBrains IDE with MCP server enabled (`idea` or `jetbrains_air_ide`) when using `new::tools-intellij`
+- Optional: IDE MCP servers for `new::tools-ide`:
+  - Built-in JetBrains IDE MCP server (`idea` or `jetbrains_air_ide`)
+  - `intellij-index`: requires the [IDE Index MCP Server](https://plugins.jetbrains.com/plugin/29174-ide-index-mcp-server) plugin
+  - `intellij-debugger`: requires the [Debugger MCP Server](https://plugins.jetbrains.com/plugin/29233-debugger-mcp-server) plugin
 
 ## Maintenance
 
