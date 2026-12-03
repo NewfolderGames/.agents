@@ -13,7 +13,7 @@
       "name": "new-worker",
       "source": "./plugins/new-worker",
       "description": "Harness-agnostic agent execution bundle covering operational safety gates, Mode 1 chat flow, host-native artifact workflows, incremental Git hygiene, bulk questioning (new::ask), project-first coding and skeleton-first workflows (new::code), Practical Software STE documentation (new::docs), IntelliJ IDE MCP escalation (new::tools-intellij), and repository scouting (new::project-scout).",
-      "version": "3.1.0",
+      "version": "3.2.0",
       "author": {
         "name": "NewfolderGames"
       },
@@ -66,7 +66,7 @@
       "name": "new-learning",
       "source": "./plugins/new-learning",
       "description": "Self-learning DIY coaching plugin with calibrated study blueprints (guide mode) and chunked Socratic pair coding with tiered hints and explain-back reviews (active mode).",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "NewfolderGames"
       },

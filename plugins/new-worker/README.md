@@ -16,7 +16,7 @@ IntelliJ IDE MCP escalation, and read-only repository scouting.
 |----------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `plugin.json`                    | Antigravity plugin manifest (`new-worker`)                                                                                                                      |
 | `extension.json`                 | Junie extension manifest (`new-worker`)                                                                                                                         |
-| `rules/AGENTS.md`                | Always-on rules covering precedence, safety gates, Mode 1 chat flow, incremental Git hygiene, toolchain defaults, prose baseline, and skill/subagent routing |
+| `rules/AGENTS.md`                | Always-on rules covering precedence, safety and premise-verification gates, Mode 1 chat flow, incremental Git hygiene, toolchain defaults, prose baseline, and skill/subagent routing |
 | `guidelines/AGENTS.md`           | Junie-compatible copy of `rules/AGENTS.md` auto-loaded when installed as a Junie marketplace extension                                                          |
 | `harnesses/`                     | Host adapters (`README.md`, `antigravity.md`, `junie.md`, `claude-code.md`, `generic.md`) mapping abstract capabilities to host tools                           |
 | `scripts/`                       | Zero-dependency repository pre-scan CLI (`scout_prescan.py`) and unit tests (`test_scout_prescan.py`) owned by `new::project-scout`                             |
@@ -40,4 +40,6 @@ Antigravity, JetBrains Junie, Claude Code, and generic `AGENTS.md` hosts.
 - [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/).
 - Thomas Hikaru Clark, Matias B. Martin, and Kyle Mahowald (2026). [*Why is AI-generated language so hard to
   understand?*](https://arxiv.org/abs/2610.29162) (`arXiv:2610.29162`).
+- Zhengxuan Wu, Yuxuan Li, Oyvind Tafjord, and Been Kim (2026). [*XYEval: Agents say yes to bad
+  advice*](https://arxiv.org/abs/2609.23939) (`arXiv:2609.23939`).
 - [eGovFramework Documentation (`egovframe-docs`)](https://github.com/eGovFramework/egovframe-docs).
