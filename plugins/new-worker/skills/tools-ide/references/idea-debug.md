@@ -85,3 +85,17 @@ Switch to [idea.md](idea.md) (and its sub-references under [idea/](idea/)) when 
 - Native disassembly, CPU registers, raw memory reads, or hardware data watchpoints ([idea/native.md](idea/native.md)).
 - General non-Android process attach (`xdebug_attach_to_process`), agent/user breakpoint ownership isolation, dynamic
   launch overrides (`programArguments`, `workingDirectory`, `envs`), or ad-hoc `filePath` + `line` launches.
+
+---
+
+## 5. Task-to-Tool Quick Map
+
+Use this map to pick the right tool name before reading its live MCP schema:
+
+| Task | Tool Names (Confirm Live Availability) |
+|---|---|
+| Discover and control debug sessions | `list_run_configurations`, `start_debug_session`, `stop_debug_session`, `list_debug_sessions`, `list_android_processes`, `attach_android_debugger` |
+| Ordinary `run:` sessions and console | `execute_run_configuration`, `list_run_sessions`, `get_run_console_output`, `stop_run_session` |
+| Breakpoints and tracepoints | `set_breakpoint`, `remove_breakpoint`, `list_breakpoints` |
+| Execution stepping and waiting | `wait_for_pause`, `resume_execution`, `pause_execution`, `step_over`, `step_into`, `step_out`, `run_to_line`, `jump_to_line` |
+| Runtime inspection and evaluation | `get_debug_session_status`, `get_console_output`, `get_stack_trace`, `select_stack_frame`, `list_threads`, `get_variables`, `set_variable`, `get_source_context`, `evaluate_expression` |

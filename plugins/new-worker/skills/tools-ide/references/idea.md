@@ -71,7 +71,21 @@ Follow these rules that raw schemas omit or under-specify:
 
 ---
 
-## 3. On-Demand `idea` Sub-Reference Router
+## 3. Core Task-to-Tool Quick Map
+
+Use this map to pick core `idea` tool names before reading their live MCP schemas (language and domain tools are routed
+in Section 4):
+
+| Task | Tool Names (Confirm Live Availability) |
+|---|---|
+| Code intelligence, inspections, and fixes | `search_symbol`, `get_symbol_info`, `analyze_calls`, `rename_refactoring`, `get_structural_patterns`, `search_structural`, `get_file_problems`, `lint_files`, `get_inspections`, `apply_quick_fix`, `reformat_file`, `optimize_imports`, `read_file` |
+| Build, run configurations, and coverage | `build_project`, `get_run_configurations`, `execute_run_configuration`, `coverage_run_configuration`, `coverage_get_status`, `coverage_get_stats`, `coverage_get_file`, `get_project_modules`, `get_project_dependencies` |
+| Cross-language XDebugger (`xdebug_*`) | `xdebug_start_debugger_session`, `xdebug_attach_to_process`, `xdebug_set_breakpoints`, `xdebug_list_breakpoints`, `xdebug_remove_breakpoints`, `xdebug_set_breakpoints_muted`, `xdebug_control_session`, `xdebug_run_to_line`, `xdebug_get_stack`, `xdebug_get_threads`, `xdebug_get_frame_values`, `xdebug_get_value_by_path`, `xdebug_evaluate_expression`, `xdebug_set_variable`, `xdebug_get_process_output` |
+| VCS changelists and IDE actions | `get_changelists`, `create_changelist`, `move_changes_to_changelist`, `set_active_changelist`, `delete_changelist`, `get_repositories`, `git_status`, `execute_terminal_command`, `search_ide_actions`, `invoke_ide_action` |
+
+---
+
+## 4. On-Demand `idea` Sub-Reference Router
 
 Load only the sub-reference file that matches your task domain:
 

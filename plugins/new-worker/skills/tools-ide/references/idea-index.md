@@ -87,3 +87,17 @@ runner.
    - Use `ide_project_status` to inspect open and lifecycle-managed projects.
    - `ide_restart` is transient rather than terminal: wait for the IDE to relaunch, poll `ide_index_status` until it
      answers, and rediscover any pre-restart `symbolId` handles or cursors.
+
+---
+
+## 5. Task-to-Tool Quick Map
+
+Use this map to pick the right tool name before reading its live MCP schema:
+
+| Task | Tool Names (Confirm Live Availability) |
+|---|---|
+| Navigate symbols and hierarchies | `ide_find_references`, `ide_find_definition`, `ide_symbol_info`, `ide_find_implementations`, `ide_find_super_methods`, `ide_type_hierarchy`, `ide_call_hierarchy`, `ide_file_structure` |
+| Search and read library sources | `ide_find_class`, `ide_find_symbol`, `ide_find_file`, `ide_search_text`, `ide_read_file` |
+| Diagnostics, build, and tests | `ide_diagnostics`, `ide_project_diagnostics`, `ide_build_project`, `ide_list_tests`, `ide_run_tests` |
+| PSI refactoring and formatting | `ide_refactor_rename`, `ide_move_file`, `ide_refactor_safe_delete`, `ide_change_signature`, `ide_structural_search_replace`, `ide_reformat_code`, `ide_optimize_imports`, `ide_edit_member`, `ide_insert_member`, `ide_replace_member` |
+| Index, VFS sync, and workspaces | `ide_index_status`, `ide_sync_files`, `ide_project_status`, `ide_open_project`, `ide_open_workspace`, `ide_reload_project`, `ide_link_build_system`, `ide_import_modules`, `ide_create_module`, `ide_rename_module` |

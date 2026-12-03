@@ -34,10 +34,21 @@ Check whether a default agent tool handles the task before calling any IDE MCP t
 
 ---
 
-## 2. Server Detection and Capability-Domain Routing
+## 2. Server Detection, Inactive-MCP Gate, and Domain Routing
 
 Check which IDE MCP servers are active in the current session (`intellij-index`, `intellij-debugger`, and `idea` or
-`jetbrains_air_ide`), then route by capability domain and read the matching server guide before calling any tool:
+`jetbrains_air_ide`) **before** loading any file under `references/`:
+
+1. **Skip guides for inactive servers**: Never load `references/idea-index.md`, `references/idea-debug.md`, or
+   `references/idea.md` when its backing MCP server is not active.
+2. **Handle missing servers cleanly**:
+   - If no active server covers a routine task that built-in file, search, or shell tools handle, stop here and proceed
+     with built-in tools without interrupting the user.
+   - If the user explicitly requested an IDE-only workflow (such as live IDE debugging, PSI refactoring, IntelliJ
+     changelists, IDE database queries, or IDE profiling) and no active server supports it, use the active host's
+     structured user prompt (see [../../harnesses/README.md](../../harnesses/README.md)) to report which MCP server is
+     unavailable and ask whether to proceed with built-in or CLI fallbacks or wait while the user enables the server.
+3. **Route active servers by capability domain** and read only the matching server guide before calling any tool:
 
 | Capability Domain | Preferred Active Server | Fallback When Absent or Tool Disabled | Read Before Calling |
 |---|---|---|---|
@@ -56,7 +67,9 @@ Check which IDE MCP servers are active in the current session (`intellij-index`,
 2. **Confirm availability first**: Verify that the target tool is advertised by the active server before calling it
    (especially opt-in tools in `intellij-index` and edition-specific tools in `idea`).
 3. **Follow the active host adapter**: Invoke advertised MCP tools using the host mechanism documented in
-   [../../harnesses/README.md](../../harnesses/README.md).
+   [../../harnesses/README.md](../../harnesses/README.md). On lazy-loading hosts, read the tool's live schema file
+   (for example `<appDataDir>/mcp/<server>/<tool>.json` on Antigravity) right before invoking it rather than relying on
+   memory.
 4. **Pass the workspace root in multi-project windows**: Pass `projectPath` for `idea` or `project_path` for
    `intellij-index` and `intellij-debugger` whenever multiple IDE projects are open.
 

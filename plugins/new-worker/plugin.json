@@ -1,7 +1,7 @@
 {
   "name": "new-worker",
   "displayName": "new-worker",
-  "version": "3.4.0",
+  "version": "3.4.1",
   "description": "Harness-agnostic agent execution bundle covering operational safety gates, Mode 1 chat flow, host-native artifact workflows, incremental Git hygiene, bulk questioning (new::ask), project-first coding and skeleton-first workflows (new::code), Practical Software STE documentation (new::docs), IDE MCP routing and server guides (new::tools-ide), and repository scouting (new::project-scout).",
   "repository": "https://github.com/NewfolderGames/.agents",
   "suggestedPrompts": [
