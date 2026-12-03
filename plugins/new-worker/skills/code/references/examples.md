@@ -136,3 +136,51 @@ Design modules so removing or replacing a feature means deleting one file or dir
 
 - **Premature coupling (avoid)**: Creating `NotificationTransport`, `NotificationFactory`, `AbstractChannelAdapter`, and a shared `formatPayload(msg, isSlack, isEmail, includeFooter)` helper when the project only sends Slack webhooks today.
 - **Deletable concrete module (prefer)**: A single `notifications/slack_webhook.ts` module exposing `sendOpsAlert(alert: OpsAlert): Promise<void>`. If the team switches from Slack to Discord next quarter, an engineer can replace one 60-line file in 10 minutes. Introduce a shared `AlertChannel` interface only when both Slack and PagerDuty run side by side in production.
+
+---
+
+## 4. Skeleton-First Incremental Implementation
+
+Define contracts, types, native doc comments, and resumable `TODO` stubs first so the compiler checks boundaries before
+you write full bodies.
+
+### Stage 1: Compiling Skeleton (Commit When Project Hooks Allow)
+
+```rust
+/// Validates and reserves an idempotency key for an incoming webhook event.
+///
+/// # Errors
+///
+/// Returns [`WebhookError::DuplicateEvent`] when `event_id` is already recorded within `ttl`.
+/// Returns [`WebhookError::StoreUnavailable`] when the backing store fails to respond.
+pub fn reserve_event(
+    store: &dyn EventStore,
+    event_id: &EventId,
+    ttl: Duration,
+) -> Result<Reservation, WebhookError> {
+    // TODO: Atomically set event_id with ttl and map key conflicts to WebhookError::DuplicateEvent.
+    todo!("implement reserve_event")
+}
+```
+
+### Stage 2: Filled-In Slice (Remove Temporary `TODO` and Commit Once Tested)
+
+```rust
+/// Validates and reserves an idempotency key for an incoming webhook event.
+///
+/// # Errors
+///
+/// Returns [`WebhookError::DuplicateEvent`] when `event_id` is already recorded within `ttl`.
+/// Returns [`WebhookError::StoreUnavailable`] when the backing store fails to respond.
+pub fn reserve_event(
+    store: &dyn EventStore,
+    event_id: &EventId,
+    ttl: Duration,
+) -> Result<Reservation, WebhookError> {
+    match store.try_insert_if_absent(event_id, ttl) {
+        Ok(true) => Ok(Reservation::new(event_id.clone(), ttl)),
+        Ok(false) => Err(WebhookError::DuplicateEvent(event_id.clone())),
+        Err(source) => Err(WebhookError::StoreUnavailable { source }),
+    }
+}
+```

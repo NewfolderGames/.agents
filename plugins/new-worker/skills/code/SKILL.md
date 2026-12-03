@@ -2,10 +2,11 @@
 name: new::code
 description: >-
   ALWAYS activate whenever writing, editing, refactoring, debugging, or reviewing code
-  in any language. Defines coding style, readable removable architecture, native language
-  doc comments (JSDoc/TSDoc, Rustdoc, Javadoc, Go doc, Python docstrings), caller-focused
-  error types, functional pipeline chunking, test curation, and codebase untangling while
-  respecting project-local conventions first.
+  in any language. Follows target repository conventions first and falls back to
+  general-purpose defaults for skeleton-first incremental implementation, incremental
+  commits, readable removable architecture, native language doc comments (JSDoc/TSDoc,
+  Rustdoc, Javadoc, Go doc, Python docstrings), caller-focused error types, functional
+  pipeline chunking, test curation, and codebase untangling.
 ---
 
 # Code Architecture, Readable Clarity, and Deletable Design
@@ -15,20 +16,84 @@ working on it without friction, and replace or delete any part cleanly.
 
 ## 1. Project Conventions Always Come First
 
-Before you choose patterns, folder layouts, naming styles, or comment formats, check the target repository:
+Every rule in Sections 2 through 6 acts as a general-purpose fallback. Before choosing patterns, folder layouts, naming
+styles, comment formats, or commit formats, inspect the target repository first:
 
 1. **Project guides and configs win**: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `README.md`, `CONTRIBUTING.md`,
-   `.editorconfig`, and linter/formatter configs (`eslint`, `biome`, `rustfmt`, `checkstyle`, `golangci-lint`) override
-   every default in this skill.
-2. **Blend into neighboring code**: Read 2 to 3 adjacent files in the same package before writing new code. Match
-   existing directory conventions, error types, state management, and testing patterns so your changes look written by
-   the project maintainer unless you were asked to refactor them.
+   `.editorconfig`, and linter or formatter configs (`eslint`, `biome`, `rustfmt`, `checkstyle`, `golangci-lint`)
+   override every default in this skill.
+2. **Blend into neighboring code and Git history**: Read 2 to 3 adjacent files in the same package before writing new
+   code, and inspect recent `git log` history before committing. Match existing directory conventions, error types,
+   state management, testing patterns, and commit message style so your changes match the repository unless you were
+   asked to refactor them.
+3. **Fall back to these defaults only when unconfigured**: Apply Sections 2 through 6 when the target repository defines
+   no local standard for that concern.
 
 ---
 
-## 2. Core Engineering Philosophy
+## 2. Skeleton-First Incremental Implementation and Commits
 
-### 2.1 Nothing Left to Remove (Deletable Architecture)
+Build non-trivial changes from the outside in so module contracts, types, and call flows are validated before writing
+full implementation bodies. This approach keeps diffs focused and lets a paused or handed-off session resume without
+re-deriving the design.
+
+### 2.1 When to Use Skeleton-First Implementation
+
+- Use skeleton-first implementation for non-trivial new features, multi-function modules, and multi-file refactors.
+- Implement directly for trivial single-function edits or localized bug fixes.
+
+### 2.2 Four-Step Skeleton-First Workflow
+
+1. **Define types, interfaces, and signatures first**: Create module files, domain types, narrow error types, and
+   function or method signatures before writing implementation bodies.
+2. **Attach native doc comments and resumable `TODO` stubs**: Document each declaration's contract (inputs, invariants,
+   return semantics, and failure modes) in the language's native doc-comment format. Inside each unfinished body, add
+   one concise `TODO` comment describing the remaining task (under 20 words, matching `new::docs`) followed by the
+   language's idiomatic unimplemented marker.
+3. **Verify compilation of the skeleton**: Run the project's compiler or type checker (`tsc --noEmit`, `cargo check`,
+   `go build`, or IDE build) to confirm that module boundaries, signatures, and call sites align before filling in
+   logic.
+4. **Fill in bodies slice by slice**: Replace one cohesive function or vertical slice at a time, delete its temporary
+   `TODO` comment, and run targeted tests and linters. Before declaring the task complete, verify that zero temporary
+   `TODO` stubs or unimplemented markers remain unless the user explicitly requested deferred stubs.
+
+### 2.3 Language-Specific Unimplemented Markers
+
+Use the target repository's existing stub convention when present. Otherwise use these idiomatic placeholders so the
+skeleton compiles and fails loudly if called prematurely:
+
+| Language                    | Unimplemented Marker                                   | Notes                                                               |
+|-----------------------------|--------------------------------------------------------|---------------------------------------------------------------------|
+| **Rust**                    | `todo!("...")`                                         | Prefer `todo!()` over `unimplemented!()` for planned work           |
+| **TypeScript / JavaScript** | `throw new Error("TODO: ...")`                         | Use the repository's `NotImplementedError` class if one exists      |
+| **Java**                    | `throw new UnsupportedOperationException("TODO: ...")` | Standard runtime exception for unfinished methods                   |
+| **Kotlin**                  | `TODO("...")`                                          | Standard library function returning `Nothing`                       |
+| **Go**                      | `panic("TODO: ...")`                                   | Return a sentinel error instead when callers check error returns    |
+| **Python**                  | `raise NotImplementedError("TODO: ...")`               | Standard built-in exception for unfinished bodies                   |
+| **C#**                      | `throw new NotImplementedException("TODO: ...")`       | Standard BCL exception for unimplemented stubs                      |
+| **PHP**                     | `throw new \LogicException('TODO: ...');`              | Use `\BadMethodCallException` when repository conventions prefer it |
+
+### 2.4 Resuming Paused Sessions
+
+When resuming an interrupted or handed-off session, search touched modules for remaining `TODO` comments and
+unimplemented markers first to recover the unfinished slices and their documented contracts before editing code.
+
+### 2.5 Commit Incrementally as Slices Land
+
+Follow `rules/AGENTS.md` Section 2.4 for universal commit hygiene (match repository commit conventions, omit
+`Co-Authored-By` trailers, stage only slice files, and never push without explicit instruction):
+
+1. **Commit the compiling skeleton when hooks allow**: After Step 3 confirms compilation, commit the skeleton as its own
+   logical unit when repository pre-commit hooks and linters permit `TODO` or unimplemented markers. If hooks reject
+   stubs or require passing tests on every commit, group the skeleton with the first passing slice (or separate pending
+   slices in IntelliJ changelists via `new::tools-intellij` until ready to commit).
+2. **Commit each implemented slice**: Commit each cohesive implemented slice once its targeted tests and checks pass.
+
+---
+
+## 3. Core Engineering Philosophy
+
+### 3.1 Nothing Left to Remove (Deletable Architecture)
 
 1. **Optimize for easy replacement and removal**: Structure features so replacing or deleting a feature means deleting
    one file or directory, not editing code across eight shared layers.
@@ -41,7 +106,7 @@ Before you choose patterns, folder layouts, naming styles, or comment formats, c
 4. **Redesign cleanly when requirements shift**: When early assumptions no longer hold, reshape the module directly for
    today's requirements rather than adding special-case flags to brittle code.
 
-### 2.2 Twenty Explained Lines Beat 200 Verbose Lines
+### 3.2 Twenty Explained Lines Beat 200 Verbose Lines
 
 Simplicity means low reading and maintenance cost, **not** fear of expressive language features:
 
@@ -59,7 +124,7 @@ Simplicity means low reading and maintenance cost, **not** fear of expressive la
    ternaries or cryptic variable names only to save tokens. See [references/examples.md](references/examples.md) for
    side-by-side patterns.
 
-### 2.3 Functional Pipelines in Readable Chunks
+### 3.3 Functional Pipelines in Readable Chunks
 
 Functional chaining (`.filter().map().flatMap()`, Rust iterators, Java streams) is idiomatic and clear when chunked for
 human eyes:
@@ -72,9 +137,9 @@ human eyes:
 
 ---
 
-## 3. Vertical Rhythm, Guard Clauses, Types, and Error Design
+## 4. Vertical Rhythm, Guard Clauses, Types, and Error Design
 
-### 3.1 Spacing and Guard Clauses
+### 4.1 Spacing and Guard Clauses
 
 1. **Vertical breathing room**: Separate variable setup, control-flow blocks (`if`, `for`, `switch`, `match`), discrete
    procedural phases, and final `return` statements with blank lines so code never reads like a dense wall.
@@ -85,7 +150,7 @@ human eyes:
    (see [references/language-conventions.md](references/language-conventions.md) for language defaults when
    unconfigured).
 
-### 3.2 Naming and Type Discipline
+### 4.2 Naming and Type Discipline
 
 1. **Intent-revealing names**: Use clear, full identifiers (`invoiceTotalCents`, `retryBudgetMs`, `userRole`). Keep
    single-letter names only for tiny loop counters (`i`, `j`) or trivial one-expression lambdas.
@@ -96,7 +161,7 @@ human eyes:
 4. **Illegal states unrepresentable**: Replace loose combinations of boolean flags and raw status strings with tagged
    unions / `enum` variants and exhaustive `switch` / `match` statements.
 
-### 3.3 Error Design for Callers
+### 4.3 Error Design for Callers
 
 Design error types for the caller who must handle failures rather than for the author who propagates them (adapted from
 Roman Kashitsyn, [*Designing error types in Rust*](https://mmapped.blog/posts/12-rust-error-handling)).
@@ -122,13 +187,13 @@ and cross-language patterns:
 
 ---
 
-## 4. Co-Change Boundaries and Codebase Untangling
+## 5. Co-Change Boundaries and Codebase Untangling
 
 Evaluate module boundaries with one question: **must these pieces change together?** Pieces that change together belong
 in the same feature folder. Pieces that change for unrelated reasons belong apart, and stable domain modules must not
 depend on volatile outer adapters.
 
-### 4.1 Four Coupling Smells to Remove
+### 5.1 Four Coupling Smells to Remove
 
 1. **Hidden links**: Duplicated business rules/constants that drift out of sync, implicit global state, or temporal
    call-order traps not enforced by types.
@@ -139,7 +204,7 @@ depend on volatile outer adapters.
 4. **Special-case patches**: Single-caller `if` branches, ignored errors, arbitrary `sleep` retries, and disabled tests
    that signal a missing domain concept.
 
-### 4.2 Five-Step Untangling Workflow
+### 5.2 Five-Step Untangling Workflow
 
 When asked to untangle or clean up a messy subsystem:
 
@@ -148,12 +213,12 @@ When asked to untangle or clean up a messy subsystem:
 2. **Catalog coupling first**: List the hidden links, needless links, surplus wrappers, and special cases before editing
    files.
 3. **Group under structural fixes**: Map multiple symptoms to the single design change that eliminates them cleanly.
-4. **Scaffold and migrate incrementally**: Validate new types and signatures first, migrate callers step by step, and
-   delete dead layers.
+4. **Scaffold and migrate incrementally**: Follow Section 2 to validate new types and signatures first, migrate callers
+   slice by slice, commit each increment, and delete dead layers.
 5. **Verify behavior and audit**: Update tests last so existing tests catch regressions during migration, then audit
-   with a fresh read-only subagent (Section 4.4) until zero dead code or special-case leftovers remain.
+   with a fresh read-only subagent (Section 5.4) until zero dead code or special-case leftovers remain.
 
-### 4.3 Test Curation
+### 5.3 Test Curation
 
 Keep test suites fast, readable, and coupled to public behavior rather than private implementation details:
 
@@ -166,7 +231,7 @@ Keep test suites fast, readable, and coupled to public behavior rather than priv
 4. **Remove dead and permanently disabled tests**: Fix or delete stale, flaky, or permanently skipped tests during
    refactors instead of leaving commented-out assertions in the suite.
 
-### 4.4 Automation Scripts, Structural Analysis, and Audits
+### 5.4 Automation Scripts, Structural Analysis, and Audits
 
 Replace error-prone manual repetition with deterministic `python3` scripts and fresh-context verification:
 
@@ -188,7 +253,7 @@ Replace error-prone manual repetition with deterministic `python3` scripts and f
 
 ---
 
-## 5. Signal-Scaled Comments and Documentation
+## 6. Signal-Scaled Comments and Documentation
 
 Keep short comments literal, direct, and free of filler, and activate `new::docs` (when available) when drafting
 substantive documentation, boundary API docblocks, Korean documentation (공식 문어체 평서형 사용, 명령조 금지), or
@@ -222,7 +287,7 @@ dense-code rationale blocks.
 
 ---
 
-## 6. Reference Guides and Sources
+## 7. Reference Guides and Sources
 
 - [references/doc-comments.md](references/doc-comments.md): Language feature matrix, structured tag usage, symbol
   linking,
@@ -233,7 +298,8 @@ dense-code rationale blocks.
 - [references/language-conventions.md](references/language-conventions.md): Default idioms for TypeScript, React, Go,
   Rust, and Java when the target repository does not define its own rules.
 - [references/examples.md](references/examples.md): Worked examples of readable functional chunking, *20 explained lines
-  vs. 200 verbose lines* (regex, macro, and lock rationale blocks), and deletable modules.
+  vs. 200 verbose lines* (regex, macro, and lock rationale blocks), deletable modules, and skeleton-first incremental
+  implementation.
 - **Sources**:
     - Roman Kashitsyn (2022). [*Designing error types in Rust*](https://mmapped.blog/posts/12-rust-error-handling).
     - The Rust Standard Library. [*When to use `panic!` vs
