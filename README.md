@@ -50,6 +50,21 @@ OpenCode).
 - `pnpm` as the default Node.js package manager when a project lockfile does not specify one
 - Optional: JetBrains IDE with MCP server enabled (`idea` or `jetbrains_air_ide`) when using `new::tools-intellij`
 
+## Maintenance
+
+Each plugin treats `rules/AGENTS.md` as the source of truth and mirrors it into `guidelines/AGENTS.md` for JetBrains
+Junie marketplace installs. After editing any `plugins/*/rules/AGENTS.md`, run:
+
+```bash
+python3 scripts/sync_guidelines.py
+```
+
+To verify mirror parity and Antigravity's `24,000`-byte per-file rule cap without modifying files, run:
+
+```bash
+python3 scripts/sync_guidelines.py --check
+```
+
 ## Extra Plugin Recommendations
 
 - [agy-fast](https://github.com/INK-Q/agy-fast): Faster Google Antigravity
