@@ -12,8 +12,8 @@
     {
       "name": "new-worker",
       "source": "./plugins/new-worker",
-      "description": "Harness-agnostic agent execution bundle covering operational safety gates, Mode 1 chat flow, host-native artifact workflows, bulk questioning (new::ask), Practical Software STE documentation (new::docs), IntelliJ IDE MCP escalation (new::tools-intellij), and repository scouting (new::project-scout).",
-      "version": "3.0.0",
+      "description": "Harness-agnostic agent execution bundle covering operational safety gates, Mode 1 chat flow, host-native artifact workflows, incremental Git hygiene, bulk questioning (new::ask), project-first coding and skeleton-first workflows (new::code), Practical Software STE documentation (new::docs), IntelliJ IDE MCP escalation (new::tools-intellij), and repository scouting (new::project-scout).",
+      "version": "3.1.0",
       "author": {
         "name": "NewfolderGames"
       },
@@ -22,6 +22,9 @@
       "keywords": [
         "workflow",
         "safety",
+        "code-style",
+        "architecture",
+        "refactoring",
         "documentation",
         "intellij",
         "scout",
@@ -31,19 +34,15 @@
     {
       "name": "new-personal",
       "source": "./plugins/new-personal",
-      "description": "Personal engineering taste and code style preferences for human-readable, removable code, caller-focused error design, readable functional pipelines, documented dense code, and codebase untangling.",
-      "version": "1.0.0",
+      "description": "Empty placeholder plugin reserved for future personal engineering overrides and skills.",
+      "version": "2.0.0",
       "author": {
         "name": "NewfolderGames"
       },
       "category": "engineering",
       "homepage": "https://github.com/NewfolderGames/.agents/tree/main/plugins/new-personal",
       "keywords": [
-        "code-style",
-        "architecture",
-        "error-handling",
-        "refactoring",
-        "documentation"
+        "personal"
       ]
     },
     {
