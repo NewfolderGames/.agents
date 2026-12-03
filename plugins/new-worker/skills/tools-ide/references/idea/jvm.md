@@ -1,7 +1,7 @@
 # Using IntelliJ JVM MCP Tools (Java and Kotlin)
 
 Use your built-in file tools and project build scripts (`./gradlew`, `./mvnw`) first for normal edits and CLI test runs.
-Escalate to these JVM MCP tools (and core [SKILL.md](../SKILL.md) tools) for Java-to-Kotlin conversion, live JVM or
+Escalate to these JVM MCP tools (and core [idea.md](../idea.md) tools) for Java-to-Kotlin conversion, live JVM or
 coroutine thread dumps, exception or method breakpoints, diffing JDI memory snapshots for leaks, or `.jar` and `.class`
 decompilation.
 
@@ -44,7 +44,7 @@ callers), and run `build_project` afterward to confirm clean compilation.
 `jvm_debug_set_method_breakpoint` call (and ask for explicit user confirmation before overwriting a user-owned
 breakpoint), because updates keyed by `exceptionClass` or `classPattern` + `methodName` overwrite the entire breakpoint.
 If a method breakpoint logs nothing, check `jvm_debug_list_method_breakpoints` because mismatched patterns fail
-silently. Remove JVM exception and method breakpoints using `xdebug_remove_breakpoints` from [SKILL.md](../SKILL.md).
+silently. Remove JVM exception and method breakpoints using `xdebug_remove_breakpoints` from [idea.md](../idea.md).
 
 ---
 
@@ -54,7 +54,7 @@ silently. Remove JVM exception and method breakpoints using `xdebug_remove_break
   dumps (`count * interval <= 300000` milliseconds) from a running or suspended JVM session and write UTF-8 dumps to
   temporary files (33 retained). Keep `includeExtended: true` for virtual threads and Kotlin coroutines.
 
-Cross-references in [SKILL.md](../SKILL.md):
+Cross-references in [idea.md](../idea.md):
 
 - Set `isCaptureThreadDump: true` on `xdebug_set_breakpoints` to capture JVM thread dumps on breakpoint hits, and clear
   the flag or remove the breakpoint before finishing.
@@ -112,5 +112,5 @@ Each object in `reads` specifies either `handle` (instance read) or `typeHandle`
 ## 5. Cross-Reference for Inspecting Dependency Bytecode
 
 To inspect Java or Kotlin dependencies inside `.jar` archives or JDK modules, call MCP `read_file`
-from [SKILL.md](../SKILL.md) with `jar://`, `jrt://`, or `/path/to/lib.jar!/pkg/ClassName.class` paths. The IDE returns
+from [idea.md](../idea.md) with `jar://`, `jrt://`, or `/path/to/lib.jar!/pkg/ClassName.class` paths. The IDE returns
 decompiled class sources.

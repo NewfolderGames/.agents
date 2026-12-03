@@ -1,7 +1,7 @@
 # Using IntelliJ PhpStorm MCP Tools
 
 Use your built-in file tools, `rg`, and local `composer` commands via your shell runner first when working locally.
-Escalate to these PhpStorm tools (and core `search_structural` or `xdebug_*` in [SKILL.md](../SKILL.md)) when inspecting
+Escalate to these PhpStorm tools (and core `search_structural` or `xdebug_*` in [idea.md](../idea.md)) when inspecting
 remote PHP interpreters over Docker or SSH, querying indexed monorepo `composer.lock` files without disk I/O, or running
 AST-based PHP Structural Search.
 
@@ -24,7 +24,7 @@ Parameters marked with `*` are required. Always pass `projectPath` on every tool
 
 ## 2. Running PHP Structural Search (`search_structural`)
 
-Combine `get_structural_patterns` with `search_structural` from [SKILL.md](../SKILL.md) (`fileType: "PHP"`):
+Combine `get_structural_patterns` with `search_structural` from [idea.md](../idea.md) (`fileType: "PHP"`):
 
 1. Call `get_structural_patterns` first to discover reliable templates and pattern syntax (`$a$->$b$()`,
    `new $Class$()`, `class $a$ extends $b$ {}`).
@@ -38,4 +38,4 @@ Combine `get_structural_patterns` with `search_structural` from [SKILL.md](../SK
 ## 3. PHP Runtime Debugging Note
 
 Interactive PHP step debugging, breakpoints, stack frames, and expression evaluation use the cross-language `xdebug_*`
-tools documented in [SKILL.md](../SKILL.md).
+tools documented in [idea.md](../idea.md).

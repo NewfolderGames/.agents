@@ -4,7 +4,7 @@ Use your built-in file tools and CLI build commands (`cmake`, `cargo`, `make`) v
 these native MCP tools when managing IDE CMake profiles and reloads or inspecting machine-level state inside a
 **suspended** GDB, LLDB, or native DAP session.
 
-Use [SKILL.md](../SKILL.md) for general breakpoints, session launch or attach (`xdebug_start_debugger_session`,
+Use [idea.md](../idea.md) for general breakpoints, session launch or attach (`xdebug_start_debugger_session`,
 `xdebug_attach_to_process`), execution control (`xdebug_control_session`), and source-level stack or variable
 inspection.
 

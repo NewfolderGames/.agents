@@ -69,7 +69,7 @@ every row below as a required prerequisite rather than optional reading:
 | Before Doing This | Read First | Key Behavior Loaded |
 |---|---|---|
 | First code edit, new module, bug fix, refactor, or code review | `new::code` ([../skills/code/SKILL.md](../skills/code/SKILL.md)) | Skeleton-first stubs, deletable boundaries, error/test rules, doc comments |
-| Any `idea` or `jetbrains_air_ide` MCP tool call (use built-in file/shell tools first) | `new::tools-intellij` ([../skills/tools-intellij/SKILL.md](../skills/tools-intellij/SKILL.md)) | Built-in-first policy, MCP `CAUTION` gates, 0/1-based coordinates, tool footguns |
+| Any IDE MCP tool call (`idea`, `jetbrains_air_ide`, `intellij-index`, or `intellij-debugger`; use built-in file/shell tools first) | `new::tools-ide` ([../skills/tools-ide/SKILL.md](../skills/tools-ide/SKILL.md)) | Built-in-first policy, domain server routing, MCP `CAUTION` gates, live-schema precedence, server guides |
 | Drafting or editing substantive docs, boundary docblocks, dense rationale blocks, or Korean docs | `new::docs` ([../skills/docs/SKILL.md](../skills/docs/SKILL.md)) | Practical Software STE, anti-slop discipline, Korean declarative guide |
 | User explicitly names `new::ask` or asks for deep multi-round questioning or execution check-ins | `new::ask` ([../skills/ask/SKILL.md](../skills/ask/SKILL.md)) | 3-axis kickoff calibration and multi-round interrogation override |
 | Onboarding an unfamiliar repository or mapping a subsystem's conventions | `new::project-scout` ([../agents/project-scout.md](../agents/project-scout.md)) | Read-only pre-scan and worker fan-out (invoke `new::project-scout`, not `project-scout-worker`) |
@@ -120,7 +120,8 @@ Inside a Git repository, commit completed logical slices as work progresses unle
 - **Stage only slice files**: Stage only the files belonging to the current slice (avoid `git add -A` or `git add .`
   when unrelated changes exist), and keep secrets (Section 1.2 item 1) and temporary session files out of Git.
 - **Separate dirty slices with IntelliJ changelists**: When `idea` or `jetbrains_air_ide` MCP is active and unrelated
-  changes coexist, load `new::tools-intellij` per Section 1.3 and use changelist tools to isolate each logical slice.
+  changes coexist, load `new::tools-ide` (and its `idea` server guide) per Section 1.3 and use changelist tools to
+  isolate each logical slice.
 
 ## 3. Prose Readability and Anti-Slop Baseline
 

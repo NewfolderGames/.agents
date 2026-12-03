@@ -1,6 +1,6 @@
 # Nested Schemas and Edge Cases for Core IntelliJ MCP Tools
 
-Use this reference alongside [SKILL.md](../SKILL.md) when constructing nested JSON arguments or handling non-obvious
+Use this reference alongside [idea.md](../idea.md) when constructing nested JSON arguments or handling non-obvious
 tool responses.
 
 ---

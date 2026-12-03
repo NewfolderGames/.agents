@@ -1,7 +1,7 @@
 # Using IntelliJ GoLand Profiler and `pprof` MCP Tools
 
 Use your built-in file tools and shell `go build`, `go test`, or `go test -bench` commands first. Escalate to these
-GoLand profiler tools (alongside core [SKILL.md](../SKILL.md) tools) when running a Go profiler configuration in the
+GoLand profiler tools (alongside core [idea.md](../idea.md) tools) when running a Go profiler configuration in the
 IDE, controlling live IDE profiling sessions, or querying `.pprof` bottlenecks without writing custom `go tool pprof`
 pipelines.
 

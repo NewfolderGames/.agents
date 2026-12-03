@@ -1,7 +1,7 @@
 # Using IntelliJ Database and SQL MCP Tools
 
 Use your built-in file tools and `rg` first when inspecting or editing local `.sql` scripts, schema migrations, and ORM
-models. Escalate to these Database tools (alongside core [SKILL.md](../SKILL.md) tools) when querying live IDE data
+models. Escalate to these Database tools (alongside core [idea.md](../idea.md) tools) when querying live IDE data
 sources, testing JDBC connections, introspecting schemas, joining data across databases, or importing and exporting
 tabular data.
 

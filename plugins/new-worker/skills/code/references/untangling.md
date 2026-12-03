@@ -43,9 +43,9 @@ Execute these steps in order when cleaning up a subsystem:
 Replace error-prone manual repetition with deterministic `python3` scripts and fresh-context verification:
 
 1. **Batch transforms and PSI renames**: Write a `python3` script for mechanical multi-file transforms, fixture
-   generation, and migration checks instead of hand-editing dozens of files. When an IntelliJ IDE MCP server (`idea` or
-   `jetbrains_air_ide`) is active, read `new::tools-intellij` first and prefer PSI-safe `rename_refactoring` for
-   cross-file language symbol renames.
+   generation, and migration checks instead of hand-editing dozens of files. When an IDE MCP server (`intellij-index`,
+   `idea`, or `jetbrains_air_ide`) is active, read `new::tools-ide` first and prefer PSI-safe symbol renames
+   (`ide_refactor_rename` or `rename_refactoring`) for cross-file language symbol renames.
 2. **Skeleton extraction**: When an unfamiliar module is large, run a script to list exported types and function
    signatures so you see the contract map without reading every function body at once.
 3. **Import-direction and co-change checks**: Script import graphs to verify that core domain packages do not import

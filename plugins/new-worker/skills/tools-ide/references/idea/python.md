@@ -1,7 +1,7 @@
 # Using IntelliJ PyCharm Python MCP Tools
 
 Use your built-in file and shell tools first once you know the target Python executable and package manager. Escalate to
-these PyCharm MCP tools (alongside core [SKILL.md](../SKILL.md) tools) when working in an unfamiliar Python module so
+these PyCharm MCP tools (alongside core [idea.md](../idea.md) tools) when working in an unfamiliar Python module so
 commands target the IDE-configured virtual environment instead of the wrong system Python binary.
 
 Parameters marked with `*` are required. Always pass `projectPath` on every tool call.

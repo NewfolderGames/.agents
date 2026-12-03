@@ -40,7 +40,7 @@ Use this adapter when running inside Google Antigravity (`<Artifact Directory Pa
   `new::project-scout`.
 - Stop calling tools and wait for reactive wakeup after launching subagents instead of polling in a loop.
 
-## 5. MCP Tool Invocation (`new::tools-intellij`)
+## 5. MCP Tool Invocation (`new::tools-ide`)
 
 - Call eagerly registered MCP tools directly (`mcp_<server>_<toolName>`).
 - For lazy-loaded MCP tools, inspect `<appDataDir>/mcp/<server>/<toolName>.json` for exact schemas, then invoke

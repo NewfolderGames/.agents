@@ -54,7 +54,7 @@ directly for trivial single-function edits or localized bug fixes.
   unimplemented markers first to recover unfinished slices before editing.
 - **Commit incrementally** (per `rules/AGENTS.md` Section 2.4): Commit the compiling skeleton after Step 3 when
   repository hooks permit stubs, then commit each implemented slice once its targeted tests pass. When hooks require
-  passing tests on every commit or unrelated dirty files exist in an IntelliJ workspace, read `new::tools-intellij`
+  passing tests on every commit or unrelated dirty files exist in an IntelliJ workspace, read `new::tools-ide`
   before calling `*_changelist` tools to separate pending slices.
 
 ---
@@ -135,7 +135,7 @@ these invariants across every language:
 
 When untangling, cleaning up, or auditing a messy subsystem, read [references/untangling.md](references/untangling.md)
 before editing files. It covers the four coupling smells, the five-step untangling sequence, `python3` structural
-analysis scripts, IDE PSI-safe renames (`new::tools-intellij`), and fresh-context read-only audits.
+analysis scripts, IDE PSI-safe renames (`new::tools-ide`), and fresh-context read-only audits.
 
 ### 5.3 Native Declaration Doc Comments
 
