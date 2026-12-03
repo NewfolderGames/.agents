@@ -62,9 +62,13 @@ in chat):
 ## 3. Plan-Phase Deep Interrogation (Multi-Round)
 
 1. **Inspect before asking**: Read relevant code, guides, and configs first (or run `new::project-scout` for unfamiliar
-   repositories) so you never ask questions that files already answer. When code is ambiguous or contradictory, cite
-   exact `file:line` evidence.
-2. **Probe all four question dimensions** across as many rounds as needed until no material ambiguity remains:
+   repositories) so you never ask questions that files already answer. Verify any user-provided code pointers,
+   diagnoses, or constraints against repository files before drafting questions around them, and cite exact `file:line`
+   evidence when code is ambiguous or contradicts an assumption.
+2. **Probe all five question dimensions** across as many rounds as needed until no material ambiguity remains:
+    - **Underlying goal versus suggested approach (XY check)**: When the request prescribes a specific workaround, file
+      edit, or mechanism without stating the underlying problem, confirm the true goal first and check whether a
+      simpler or root-cause change solves it better.
     - **Unknowns about the project**: Undocumented business rules, implicit invariants, external systems or APIs,
       runtime or deployment constraints, and backward-compatibility requirements.
     - **Uncertainties observed in the project**: Conflicting patterns (`fileA:line` versus `fileB:line`), dead-looking

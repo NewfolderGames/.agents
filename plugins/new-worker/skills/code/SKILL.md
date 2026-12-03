@@ -226,8 +226,9 @@ Keep test suites fast, readable, and coupled to public behavior rather than priv
    mock-heavy assertions that break on safe refactors.
 2. **Use table-driven fixtures for boundaries**: Cover normal paths, empty inputs, upper/lower limits, and explicit
    error variants in compact parameterized cases.
-3. **Pair bug fixes with regression tests**: Add a failing test reproducing the defect before or alongside every bug fix
-   so the regression cannot silently return.
+3. **Verify root causes and pair bug fixes with regression tests**: Reproduce the defect and confirm its root cause in
+   code before adopting a reported diagnosis or band-aid patch. Add a failing test reproducing the defect before or
+   alongside every bug fix so the regression cannot silently return.
 4. **Remove dead and permanently disabled tests**: Fix or delete stale, flaky, or permanently skipped tests during
    refactors instead of leaving commented-out assertions in the suite.
 
