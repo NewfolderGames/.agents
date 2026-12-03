@@ -38,7 +38,7 @@ inspections when validating meaningful compile or semantic changes.
 
 ### 2.1 Calling MCP Tools Across Harnesses
 
-1. Confirm that the target tool is advertised by your active IDE MCP server (`intellij` or `jetbrains_air_ide`) before
+1. Confirm that the target tool is advertised by your active IDE MCP server (`idea` or `jetbrains_air_ide`) before
    calling edition-specific tools.
 2. Invoke advertised MCP tools using the active host's MCP calling mechanism (direct native tool calls versus lazy
    schema lookup and dispatch; see [../../harnesses/README.md](../../harnesses/README.md)).
@@ -98,8 +98,13 @@ under-specify:
    `xdebug_set_breakpoints` ID updates overwrite full state (pass all 6 required keys, as shown
    in [references/tools-reference.md](references/tools-reference.md)), and `xdebug_remove_breakpoints` requires `owner`
    (`"agent"` or `"user"`) per item.
-6. **Changelists (`*_changelist`)**: When creating a changelist with `activate: true`, record `previousActiveChangeList`
-   so you can restore it later. Switch away from an active changelist before calling `delete_changelist`.
+6. **Changelists (`*_changelist`)**: Use changelists to isolate pending edits for separate logical slices when working
+   incrementally or when unrelated dirty files exist in the IDE. Inspect existing groups with `get_changelists`
+   (`includeFiles: true`) first. Call `create_changelist` with `activate: true` and a concise `comment` to route new
+   edits into a dedicated slice, and record `previousActiveChangeList` so you can restore it with
+   `set_active_changelist` when finished. Call `move_changes_to_changelist` to group already-modified files into a
+   slice without changing the active changelist. Switch away from an active changelist before calling
+   `delete_changelist` (which requires user confirmation per Section 2.1).
 7. **Specify (`spec_report_status` / `spec_specify_finished`)**: Call `spec_specify_finished` directly (never wrap
    inside `execute_tool`). In `spec_report_status`, pass `"fileProblems": []` inside every `checks` item (required by
    JSON Schema, as shown in [references/tools-reference.md](references/tools-reference.md)).

@@ -21,7 +21,7 @@ Use this adapter when running inside JetBrains Junie.
 - **Links**: Use workspace-relative `path:line` paths for source citations and relative links when referencing local
   documents.
 - **Tools**: Use Junie's native file, terminal, prompt, and web tools directly.
-- **IntelliJ MCP**: Invoke advertised `intellij` or `jetbrains_air_ide` MCP tools directly without a lazy-loader
+- **IntelliJ MCP**: Invoke advertised `idea` or `jetbrains_air_ide` MCP tools directly without a lazy-loader
   wrapper.
 
 ## 4. Subagent Fallback (`new::project-scout`)
