@@ -1,7 +1,7 @@
 {
   "name": "new-learning",
   "displayName": "new-learning",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Self-learning DIY coaching plugin with calibrated study blueprints (guide mode) and chunked Socratic pair coding with tiered hints and explain-back reviews (active mode).",
   "repository": "https://github.com/NewfolderGames/.agents",
   "suggestedPrompts": [

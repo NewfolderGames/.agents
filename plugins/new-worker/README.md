@@ -16,14 +16,14 @@ IntelliJ IDE MCP escalation, and read-only repository scouting.
 |----------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `plugin.json`                    | Antigravity plugin manifest (`new-worker`)                                                                                                                      |
 | `extension.json`                 | Junie extension manifest (`new-worker`)                                                                                                                         |
-| `rules/AGENTS.md`                | Always-on rules covering precedence, safety and premise-verification gates, Mode 1 chat flow, incremental Git hygiene, toolchain defaults, prose baseline, and skill/subagent routing |
+| `rules/AGENTS.md`                | Always-on rules covering precedence, safety and premise-verification gates, Pre-Action Skill and Adapter Gate, Mode 1 chat flow, incremental Git hygiene, toolchain defaults, and prose baseline |
 | `guidelines/AGENTS.md`           | Junie-compatible copy of `rules/AGENTS.md` auto-loaded when installed as a Junie marketplace extension                                                          |
 | `harnesses/`                     | Host adapters (`README.md`, `antigravity.md`, `junie.md`, `claude-code.md`, `generic.md`) mapping abstract capabilities to host tools                           |
 | `scripts/`                       | Zero-dependency repository pre-scan CLI (`scout_prescan.py`) and unit tests (`test_scout_prescan.py`) owned by `new::project-scout`                             |
 | `agents/project-scout.md`        | `new::project-scout`: Repository-read-only scout orchestrator with single-pass pre-scan and parallel worker fan-out                                             |
 | `agents/project-scout-worker.md` | `new::project-scout-worker`: Read-only partition analyst started by `new::project-scout` with disjoint file assignments                                         |
 | `skills/ask/`                    | `new::ask`: Explicit-activation questioning workflow for multi-round planning interrogation and configurable execution check-ins                                |
-| `skills/code/`                   | `new::code`: Project-first fallback defaults for skeleton-first incremental implementation, deletable architecture, caller-focused errors, native doc comments, pipelines, tests, and untangling |
+| `skills/code/`                   | `new::code`: Project-first coding workflow for skeleton-first stubs, deletable architecture, caller-focused errors, tests, and native doc comments plus disclosed `references/` (`untangling.md`, `error-design.md`, `doc-comments.md`, `language-conventions.md`, `examples.md`) |
 | `skills/docs/`                   | `new::docs`: Practical Software STE and anti-compression readability rules plus `references/` for slop substitutions, templates, and Korean                     |
 | `skills/tools-intellij/`         | `new::tools-intellij`: IntelliJ IDE MCP escalation rules and language-specific reference guides (`tools-reference.md`, JVM, Go, Python, PHP, SQL, CMake/native) |
 
