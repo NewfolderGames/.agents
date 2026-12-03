@@ -1,9 +1,9 @@
 ---
 name: new::rscss
 description: >-
-  Structure CSS and SCSS stylesheets into RSCSS components, elements, variants,
-  layouts, and helper classes. Activate this skill only when the user explicitly
-  requests RSCSS or when the target repository already uses RSCSS conventions.
+  RSCSS stylesheet architecture (components, `>` elements, `-` variants,
+  layouts, `_` helpers): read before editing CSS or SCSS when the user requests
+  RSCSS or the target repository uses RSCSS naming conventions.
 ---
 
 # RSCSS (Reasonable System for CSS Stylesheet Structure)

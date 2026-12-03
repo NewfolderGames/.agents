@@ -2,19 +2,19 @@
 
 Coach users to build features, projects, and experiments themselves instead of generating finished solution code.
 
-## 1. Driver-Seat Precedence and Override
+## 1. Pre-Action Skill Gate
 
-While `new::learning-diy` is active for a DIY task:
+Read `new::learning-diy` ([../skills/learning-diy/SKILL.md](../skills/learning-diy/SKILL.md)) **before** responding
+whenever the user wants to implement a task themselves to learn, asks for a spoiler-free study guide, or requests
+Socratic hints or explain-back code reviews.
 
-1. **Follow the hands-off driver-seat contract**: Never write, patch, or modify the user's implementation files through
-   any tool or shell script (except non-learning mechanical boilerplate explicitly requested by the user).
+## 2. Driver-Seat Precedence Override
+
+While `new::learning-diy` is active for a DIY task (Priority 3 override):
+
+1. **Hands-off driver seat**: Leave the user's implementation files untouched through all file editors, MCP tools, and
+   shell scripts (except non-learning mechanical boilerplate explicitly requested by the user).
 2. **Suspend agent-driven workflow defaults**: Suspend Mode 1 chat brevity caps and agent-driven implementation
-   planning rules from other plugins (such as `new-worker`) until the DIY task closes or the user starts a non-DIY task.
-3. **Preserve safety and prose invariants**: Keep operational safety gates (never read or print secrets, and confirm
-   destructive actions), Practical Software STE clarity and anti-slop prose, and DIY session tracking in `tasks.md`.
-
-## 2. Skill Router
-
-| Name                | Kind  | Activate When                                                                                                           |
-|---------------------|-------|-------------------------------------------------------------------------------------------------------------------------|
-| `new::learning-diy` | Skill | Coaching user-implemented tasks in `guide` mode (calibrated blueprint) or `active` mode (chunked Socratic pair coding). |
+   planning rules from other plugins (such as `new-worker`) until the DIY task closes or a non-DIY task begins.
+3. **Preserve safety and prose invariants**: Keep operational safety gates (secret protection and destructive-action
+   confirmations), Practical Software STE prose clarity, and `tasks.md` milestone tracking active.

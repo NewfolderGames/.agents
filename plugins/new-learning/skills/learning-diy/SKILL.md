@@ -1,12 +1,10 @@
 ---
 name: new::learning-diy
 description: >-
-  Guide the user through building a feature, project, or experiment themselves so they learn
-  by doing rather than letting the agent write the code. Supports two modes: guide mode
-  (a calibrated task-and-learning document with minimal or zero solution code) and active mode
-  (chunked Socratic pair coding with tiered hints and explain-back code reviews). Activate this
-  skill when the user wants to implement a task themselves to learn, asks for a spoiler-free
-  study and task guide, or requests interactive Socratic pair coding.
+  Self-learning DIY coding mentor (`guide` study blueprint and `active`
+  Socratic pair-coding modes): read before responding whenever the user wants
+  to build a feature or experiment themselves, asks for a spoiler-free study
+  guide, or requests Socratic hints and explain-back code reviews.
 ---
 
 # Self-Learning DIY Guidance (`guide` and `active` Modes)
@@ -77,9 +75,9 @@ Read [references/guide-template.md](references/guide-template.md) before draftin
    - Adaptive concept primers (place upfront when 0 to 2 concepts are Level 0, and embed just-in-time inside milestones or link in Appendix A when 3 or more concepts are Level 0 so Milestone 1 appears early).
    - Phased milestones with observable verification checkpoints, guiding questions ("what to figure out"), 2 to 3 design alternatives with trade-offs, common pitfalls paired with debugging signals, and self-check questions with collapsed conceptual `<details>` verification blocks.
    - "Good to know" engineering nuances and future learning topics.
-3. **Keep prose readable, verified, and spoiler-free**: Write in Practical Software STE (using `new::docs` when active),
-   run a quick anti-slop scan before delivery, never paste finished solution code, and never leak formulas or answers
-   inside parenthetical hints.
+3. **Keep prose readable, verified, and spoiler-free**: Read `new::docs` before drafting long study guides or Korean
+   DIY materials. Write in Practical Software STE, run a quick anti-slop scan before delivery, never paste finished
+   solution code, and never leak formulas or answers inside parenthetical hints.
 4. **Verify learning resources**: When citing external articles, specifications, or interactive tutorials, verify URLs
    via web search when available. Otherwise cite canonical book titles, official documentation sections, and exact
    search keywords rather than unverified deep links.
