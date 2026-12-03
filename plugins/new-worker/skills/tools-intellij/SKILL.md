@@ -1,12 +1,14 @@
 ---
 name: new::tools-intellij
 description: >-
-  Interact with the active IntelliJ IDE MCP server (`idea` or `jetbrains_air_ide`)
-  while prioritizing built-in agent file and shell tools. Activate this skill when
-  escalating to IDE PSI navigation, Call Hierarchy, Structural Search, safe rename,
-  inspections, incremental builds, saved run configurations, coverage, changelists,
-  multi-language debugging, or language-specific IDE reference guides (JVM, Go, Python,
-  PHP, SQL, CMake/native).
+  Mandatory pre-call guide for the IntelliJ IDE MCP server (`idea` or
+  `jetbrains_air_ide`): read before calling any `idea` or `jetbrains_air_ide`
+  MCP tool. Enforces built-in-tools-first priority, host-mutation `CAUTION`
+  gates, 0/1-based coordinate rules, and workflows for `search_symbol`,
+  `analyze_calls`, `rename_refactoring`, `search_structural`,
+  `get_inspections`, `lint_files`, `build_project`, `*_changelist`,
+  `execute_run_configuration`, `xdebug_*`, `jvm_debug_*`, `profile_*`,
+  `execute_sql_query`, and CMake/language references.
 ---
 
 # Using the Active IntelliJ IDE MCP
@@ -48,16 +50,19 @@ inspections when validating meaningful compile or semantic changes.
    multi-window IDE instances resolve the right project without ambiguity.
 
 > [!CAUTION]
-> Ask for explicit user confirmation before invoking destructive, host-executing, or state-mutating operations through
-`execute_terminal_command`, `invoke_ide_action`, `execute_tool`, non-test or unknown `execute_run_configuration` /
-`xdebug_start_debugger_session` / `run_with_profiler`, `xdebug_attach_to_process`, `xdebug_control_session` with
-`action: "STOP"`, `xdebug_set_variable`, side-effecting `xdebug_evaluate_expression`, `convert_java_to_kotlin`,
-`configure_python_interpreter`, `delete_changelist`, `load_cmake`, `delete_cmake_profiles`, `update_cmake_profile` with
-`environment`, `create_database_connection`, `edit_database_connection`, SQL writes or `import_data`,
-`xdebug_remove_breakpoints` or `xdebug_remove_data_breakpoint` with `owner: "user"`, or overwriting user-owned JVM
-exception and method breakpoints. Those calls execute inside the host IDE or mutate live process state outside the
-safety gates for native commands. Never dump secrets into model context via `get_run_configurations` `envs`, debugger
-frames or memory, or database queries on credential tables (`rules/AGENTS.md` Section 1.2).
+> Ask for explicit user confirmation before calling host-executing, state-mutating, or destructive MCP tools because
+> they run inside the host IDE outside native shell safety gates:
+> - **Host execution and launches**: `execute_terminal_command`, `invoke_ide_action`, `execute_tool`, or non-test /
+>   unknown `execute_run_configuration`, `xdebug_start_debugger_session`, and `run_with_profiler`.
+> - **Live debugger state**: `xdebug_attach_to_process`, `xdebug_control_session` with `action: "STOP"`,
+>   `xdebug_set_variable`, side-effecting `xdebug_evaluate_expression`, `xdebug_remove_breakpoints` /
+>   `xdebug_remove_data_breakpoint` with `owner: "user"`, or overwriting user-owned JVM breakpoints.
+> - **Database mutations**: `create_database_connection`, `edit_database_connection`, SQL writes, or `import_data`.
+> - **Project, VCS, and file mutations**: `convert_java_to_kotlin`, `configure_python_interpreter`, `delete_changelist`,
+>   `load_cmake`, `delete_cmake_profiles`, or `update_cmake_profile` with `environment`.
+>
+> Never dump secrets into model context via `get_run_configurations` `envs`, debugger frames or memory, or queries on
+> credential tables (`rules/AGENTS.md` Section 1.2).
 
 ### 2.2 Coordinate Indexing Rules
 
@@ -121,12 +126,12 @@ ending the session.
 
 Load only the reference file that matches your task domain:
 
-| Reference File                                                 | Scope                | Read When                                                                                                                                                                                          |
-|----------------------------------------------------------------|----------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [references/tools-reference.md](references/tools-reference.md) | Core nested schemas  | Constructing nested JSON for `search_structural`, `rename_refactoring`, `xdebug_set_breakpoints`, `xdebug_remove_breakpoints`, `xdebug_control_session`, launch overrides, or `spec_report_status` |
-| [references/jvm.md](references/jvm.md)                         | JVM (Java & Kotlin)  | Converting Java to Kotlin, capturing JVM or coroutine thread dumps, setting JVM exception or method breakpoints, or finding heap leaks and GC roots                                                |
-| [references/go.md](references/go.md)                           | GoLand profiler      | Launching GoLand profiler configurations, recording CPU profiles, capturing snapshots, or diagnosing hot Go functions and call paths                                                               |
-| [references/python.md](references/python.md)                   | PyCharm Python       | Discovering which Python interpreter (`venv`, `conda`, `uv`, `poetry`) and package manager a PyCharm module uses, or configuring an unconfigured module interpreter                                |
-| [references/php.md](references/php.md)                         | PhpStorm PHP         | Inspecting PhpStorm PHP language levels or remote interpreters, querying indexed `composer.lock` dependencies, or loading PHP Structural Search templates                                          |
-| [references/sql.md](references/sql.md)                         | Database & SQL       | Managing IDE data sources, introspecting live database schemas, previewing tables, executing SQL or cross-DB DuckDB joins, or exporting/importing tabular data                                     |
-| [references/native.md](references/native.md)                   | CLion & GDB/LLDB/DAP | Managing CMake profiles or reloading CMake roots in CLion, or inspecting registers, memory, disassembly, and hardware watchpoints in paused GDB, LLDB, or DAP sessions                             |
+| Reference File | Scope | Read Before Calling |
+|---|---|---|
+| [references/tools-reference.md](references/tools-reference.md) | Core nested schemas | `search_structural`, `rename_refactoring`, `xdebug_set_breakpoints`, `xdebug_remove_breakpoints`, `xdebug_control_session`, launch overrides, or `spec_report_status` |
+| [references/jvm.md](references/jvm.md) | JVM (Java & Kotlin) | `convert_java_to_kotlin`, `jvm_debug_*` (thread dumps, exception/method breakpoints, heap snapshots, GC roots) |
+| [references/go.md](references/go.md) | GoLand profiler | `run_with_profiler`, `start_cpu_recording`, `take_profile`, or `profile_*` (`profile_summary`, `profile_top_frames`, `profile_call_paths`, `profile_source_lines`) |
+| [references/python.md](references/python.md) | PyCharm Python | `get_python_environment` or `configure_python_interpreter` (`venv`, `conda`, `uv`, `poetry`) |
+| [references/php.md](references/php.md) | PhpStorm PHP | `get_php_project_config`, `get_composer_dependencies`, or `get_structural_patterns` for PHP |
+| [references/sql.md](references/sql.md) | Database & SQL | `list_database_connections`, `introspect_schema`, `preview_table_data`, `execute_sql_query`, `execute_cross_db_query`, `export_query_result`, or `import_data` |
+| [references/native.md](references/native.md) | CLion & GDB/LLDB/DAP | `*_cmake_*` (`load_cmake`, `create_cmake_profile`, `update_cmake_profile`), `xdebug_disassemble`, `xdebug_get_registers`, `xdebug_read_memory`, or `*_data_breakpoint*` |

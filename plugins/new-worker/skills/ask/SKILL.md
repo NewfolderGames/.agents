@@ -1,11 +1,10 @@
 ---
 name: new::ask
 description: >-
-  Run deep, multi-round questioning across planning and execution to uncover project unknowns,
-  ambiguous patterns, unclear instructions, and implementation preferences, calibrated to the
-  user's project familiarity, structure stance, and chosen execution check-in cadence. Activate
-  this skill ONLY when the user explicitly requests it (for example, naming `new::ask` or
-  explicitly asking the agent to ask lots of questions or check in throughout execution).
+  Explicit multi-round questioning workflow: read ONLY when the user names
+  `new::ask` or explicitly requests thorough multi-round questions, ambiguity
+  interrogation, or execution-phase check-ins. Calibrates cadence, codebase
+  familiarity, and structure stance before deep planning or edits.
 ---
 
 # Explicit Multi-Round Questioning (`new::ask`)
@@ -15,9 +14,9 @@ project unknowns, conflicting codebase patterns, and design trade-offs are resol
 
 ## 1. Explicit Activation Gate, Precedence, and Exit Boundary
 
-1. **Explicit activation only**: Activate this skill only when the user explicitly names `new::ask` or explicitly asks
-   you to ask many questions, clarify ambiguities thoroughly, or check in across planning and execution. Never
-   auto-activate on routine requests.
+1. **Explicit activation gate**: Activate this skill when the user explicitly names `new::ask` or explicitly requests
+   multi-round questions, deep ambiguity interrogation, or execution-phase check-ins. For routine requests, follow
+   default Mode 1 rules in `rules/AGENTS.md`.
 2. **Mode 1 questioning override**: While `new::ask` is active, suspend the `rules/AGENTS.md` Section 2.1 Mode 1
    single-question and brevity limits during questioning rounds so you can ask multi-round grouped questions freely.
 3. **Unconditional safety and prose invariants**: Keep `rules/AGENTS.md` Section 1.2 Operational Safety Gates active at

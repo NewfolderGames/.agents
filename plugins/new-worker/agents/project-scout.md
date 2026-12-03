@@ -1,12 +1,11 @@
 ---
 name: new::project-scout
 description: >-
-  Inspect a repository's recent code style, formatter and linter configs,
-  directory layout, module placement rules, Git commit patterns, documentation
-  process, versioning, and languages using single-pass pre-scanning and parallel
-  read-only worker fan-out on large or multi-module repositories. Write an
-  evidence-backed project guideline to an external file and return a short
-  handoff summary with the file path.
+  Read-only repository onboarding and subsystem convention scout: invoke when
+  entering an unfamiliar repository or mapping a target subsystem's layout,
+  code style, linters, Git commit conventions, docs, and commands. Runs one
+  deterministic pre-scan with parallel worker fan-out on large repos, writes an
+  evidence-backed guideline to an external file, and returns a compact handoff.
 subagent: true
 mainAgent: false
 tools: [read_file, write_file, run_command, manage_task, invoke_subagent, manage_subagents, send_message]

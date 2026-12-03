@@ -51,3 +51,19 @@ Apply these conventions only when the target project's `AGENTS.md`, `CLAUDE.md`,
 5. **Javadoc**: Use Javadoc (`/** ... */`) with `@param`, `@return`, `@throws`, `{@link Class#method}`, `{@code ...}`,
    and `{@snippet ...}` (`<pre>{@code ...}</pre>` on toolchains older than JDK 18) for boundary APIs and non-obvious
    contracts. See [doc-comments.md](doc-comments.md).
+
+## 6. Unimplemented Stub Markers (Skeleton-First Workflow)
+
+Use the target repository's existing stub convention when present. Otherwise use these idiomatic placeholders so the
+compiling skeleton fails loudly if called prematurely:
+
+| Language                    | Unimplemented Marker                                   | Notes                                                               |
+|-----------------------------|--------------------------------------------------------|---------------------------------------------------------------------|
+| **Rust**                    | `todo!("...")`                                         | Prefer `todo!()` over `unimplemented!()` for planned work           |
+| **TypeScript / JavaScript** | `throw new Error("TODO: ...")`                         | Use the repository's `NotImplementedError` class if one exists      |
+| **Java**                    | `throw new UnsupportedOperationException("TODO: ...")` | Standard runtime exception for unfinished methods                   |
+| **Kotlin**                  | `TODO("...")`                                          | Standard library function returning `Nothing`                       |
+| **Go**                      | `panic("TODO: ...")`                                   | Return a sentinel error instead when callers check error returns    |
+| **Python**                  | `raise NotImplementedError("TODO: ...")`               | Standard built-in exception for unfinished bodies                   |
+| **C#**                      | `throw new NotImplementedException("TODO: ...")`       | Standard BCL exception for unimplemented stubs                      |
+| **PHP**                     | `throw new \LogicException('TODO: ...');`              | Use `\BadMethodCallException` when repository conventions prefer it |

@@ -1,9 +1,9 @@
 ---
 name: new::project-scout-worker
 description: >-
-  Read-only partition analyst invoked by new::project-scout to inspect an assigned,
-  disjoint set of repository files using a pre-collected repo digest. Do not
-  invoke directly for whole-repo onboarding; invoke new::project-scout instead.
+  Internal partition analyst launched only by `new::project-scout` with disjoint
+  file assignments and a shared repo digest. Invoke `new::project-scout` for
+  repository onboarding or subsystem scouting.
 subagent: true
 mainAgent: false
 tools: [read_file, send_message]

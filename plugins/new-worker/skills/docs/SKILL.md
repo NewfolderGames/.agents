@@ -1,12 +1,11 @@
 ---
 name: new::docs
 description: >-
-  Write unambiguous, substantive technical documentation, boundary API docblocks,
-  dense-code rationale blocks, API specs, READMEs, runbooks, changelogs, commit bodies,
-  error messages, postmortems, substantial plans or reports, and Korean
-  documentation while respecting project conventions first. Activate this skill when
-  drafting or editing substantive documentation. Short inline comments and routine notes
-  follow rules/AGENTS.md Section 3 without loading this skill.
+  Practical Software STE technical writing: read before drafting or editing
+  substantive Markdown docs (README, spec, runbook, changelog, postmortem,
+  substantial plan or report), boundary API docblocks, dense-code why/how
+  rationale blocks, commit bodies, error messages, or Korean technical
+  documentation.
 ---
 
 # Practical Software Technical Writing (Mode 2)
@@ -115,6 +114,9 @@ lines of sprawling boilerplate when the prose documents every non-obvious constr
 3. **Show one concrete example**: Include a realistic sample input and expected output (or macro expansion sketch) right
    in the comment block so the next developer can modify it safely without re-deriving the logic.
 
+For copy-ready patterns (dense-code *why/how* blocks, error messages, `TODO` comments, runbooks, postmortems, and commit
+bodies), read [references/domain-templates.md](references/domain-templates.md).
+
 ---
 
 ## 5. Terminology Consistency and Anti-Slop Discipline
@@ -133,6 +135,9 @@ lines of sprawling boilerplate when the prose documents every non-obvious constr
     - No vague claims (`gracefully handles`, `blazingly fast`, `robust`). State exact retry counts, timeouts, or
       benchmarks instead.
     - Spell out `for example` and `that is` instead of `e.g.`, `i.e.`, and trailing `etc.`
+
+For the full AI-slop, precision, and anti-compression substitution table, read
+[references/slop-substitutions.md](references/slop-substitutions.md).
 
 ---
 
@@ -153,15 +158,14 @@ Before finishing documentation or comments, scan for:
 
 ---
 
-## 7. Reference Tables, Templates, and Sources
+## 7. Reference Router and Sources
 
-- [references/slop-substitutions.md](references/slop-substitutions.md): Full substitution table for AI slop, precision
-  swaps for software prose, and readability swaps against compression.
-- [references/domain-templates.md](references/domain-templates.md): Copy-ready patterns for dense-code *why/how* blocks,
-  error messages, `TODO`s, runbooks, postmortems, and commit bodies.
-- [references/korean-style-guide.md](references/korean-style-guide.md): Detailed style guide for Korean technical and
-  code documentation (written in Korean), including `문체`, `어조`, terminology notation, document templates, code/table
-  patterns, and integrity checks.
+| Branch / Need | Reference File |
+|---|---|
+| Checking or replacing AI filler, vague claims, or compressed phrasing | [references/slop-substitutions.md](references/slop-substitutions.md) |
+| Writing dense-code rationale blocks, error messages, `TODO`s, runbooks, postmortems, or commit bodies | [references/domain-templates.md](references/domain-templates.md) |
+| Drafting or reviewing Korean technical or code documentation (`문체`, `어조`, terminology) | [references/korean-style-guide.md](references/korean-style-guide.md) |
+
 - **Sources**:
     - [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/).
     - Thomas Hikaru Clark, Matias B. Martin, and Kyle Mahowald (2026). [*Why is AI-generated language so hard to
