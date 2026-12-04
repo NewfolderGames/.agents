@@ -7,9 +7,9 @@ Use this adapter when running inside Google Antigravity (`<Artifact Directory Pa
 
 - **Plugin root**: `~/.gemini/config/plugins/my-agents/plugins/new-worker/` (or `~/.gemini/config/plugins/new-worker/`
   or `.agents/plugins/new-worker/` in standalone installs).
-- **Pre-scan script**: `~/.gemini/config/plugins/my-agents/plugins/new-worker/scripts/scout_prescan.py` (fallback:
-  `~/.gemini/config/plugins/new-worker/scripts/scout_prescan.py` or
-  `.agents/plugins/new-worker/scripts/scout_prescan.py`).
+- **Pre-scan CLI**: `~/.gemini/config/plugins/my-agents/plugins/new-worker/scripts/scout_prescan.py` (co-located beside
+  `scripts/scout/`; fallbacks: `~/.gemini/config/plugins/new-worker/scripts/scout_prescan.py` or
+  `.agents/plugins/new-worker/scripts/scout_prescan.py`). Supports `prescan` (default), `doctor`, `sync`, and `check`.
 
 ## 2. Native Artifacts and Scratch Directory
 
@@ -30,15 +30,19 @@ Use this adapter when running inside Google Antigravity (`<Artifact Directory Pa
     - Shell runner: `run_command` (`manage_task` for background jobs)
     - Structured user prompt: `ask_question`
     - Web search: `search_web`
-    - Subagents: `invoke_subagent`, `manage_subagents`, `send_message`
+    - Subagents: `invoke_subagent`, `send_message`
 
 ## 4. Subagent Model and Invocation (`new::project-scout`)
 
-- Antigravity ignores `model:` frontmatter on `agents/*.md` and defaults `invoke_subagent` to `inherit`. Always pass
-  `Model: "flash"` explicitly when invoking `new::project-scout` and `new::project-scout-worker`.
-- Pass `Workspace: "inherit"` and an explicit `OutputPath` under `<Artifact Directory Path>/scratch/` to
-  `new::project-scout`.
-- Stop calling tools and wait for reactive wakeup after launching subagents instead of polling in a loop.
+- Antigravity ignores `model:` frontmatter on `agents/*.md` and defaults `invoke_subagent` to `inherit`. Use
+  `Model: "inherit"` (primary tier) when invoking `new::project-scout` for `full` and `sync-delta` profiles so MCP
+  schema reads and human-readable doc synthesis stay accurate. Pass `Model: "flash"` only when `--no-ide` is set for a
+  convention-only pass.
+- Pass `Workspace: "inherit"` and an explicit `OutputPath` under `<Artifact Directory Path>/scratch/`: use a single
+  file path (`scout-<repo>.md`) for external repositories and a scratch directory (`scout-<repo>/`) for opted-in
+  multi-file living-map drafts.
+- Ensure `scripts/scout/` stays co-located beside `scripts/scout_prescan.py` when deploying or symlinking the plugin.
+- Stop calling tools and wait for reactive wakeup after launching a subagent instead of polling in a loop.
 
 ## 5. MCP Tool Invocation (`new::tools-ide`)
 

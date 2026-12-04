@@ -24,9 +24,11 @@ Use this adapter when running inside JetBrains Junie.
 - **IDE MCP**: Invoke advertised `idea`, `jetbrains_air_ide`, `intellij-index`, or `intellij-debugger` MCP tools
   directly without a lazy-loader wrapper.
 
-## 4. Subagent Fallback (`new::project-scout`)
+## 4. Subagent Execution and Layer 1 CLI (`new::project-scout`)
 
-- Locate the pre-scan script at `<plugin-root>/scripts/scout_prescan.py` (or a caller-provided `PrescanScript`).
-- If Junie does not auto-register `agents/*.md` as invokable subagents, execute the workflow in
-  `<plugin-root>/agents/project-scout.md` directly (using Direct Single-Agent Path when parallel subagents are
-  unavailable) and deliver the compact handoff summary in your reply.
+- Locate the Layer 1 CLI at `<plugin-root>/scripts/scout_prescan.py` (with co-located `scripts/scout/`, or a
+  caller-provided `PrescanScript`). It provides four stateless subcommands: `prescan` (default), `doctor`, `sync`, and
+  `check`.
+- `new::project-scout` runs as a single read-only analyst. If Junie does not auto-register `agents/*.md` as invokable
+  subagents, execute the workflow in `<plugin-root>/agents/project-scout.md` directly and deliver the compact handoff
+  summary in your reply.

@@ -60,10 +60,11 @@ in chat):
 
 ## 3. Plan-Phase Deep Interrogation (Multi-Round)
 
-1. **Inspect before asking**: Read relevant code, guides, and configs first (or run `new::project-scout` for unfamiliar
-   repositories) so you never ask questions that files already answer. Verify any user-provided code pointers,
-   diagnoses, or constraints against repository files before drafting questions around them, and cite exact `file:line`
-   evidence when code is ambiguous or contradicts an assumption.
+1. **Inspect before asking**: Read relevant code, guides, and configs first (check `<docs_dir>/README.md` or search
+   `<docs_dir>/` with `rg` before invoking `new::project-scout` on unfamiliar repositories) so you never ask questions
+   that files already answer. Verify any user-provided code pointers, diagnoses, or constraints against repository files
+   before drafting questions around them, and cite exact `file:line` evidence when code is ambiguous or contradicts an
+   assumption.
 2. **Probe all five question dimensions** across as many rounds as needed until no material ambiguity remains:
     - **Underlying goal versus suggested approach (XY check)**: When the request prescribes a specific workaround, file
       edit, or mechanism without stating the underlying problem, confirm the true goal first and check whether a
@@ -107,5 +108,5 @@ Apply the locked **Execution-Phase Question Cadence** throughout implementation:
 
 - **With host planning artifacts**: Record confirmed calibration, key decisions, and remaining assumptions in the
   active host's native plan or completion summary when applicable.
-- **With `new::project-scout`**: Run repository scouting before Round 2 planning questions when neither agent nor user
-  has a fresh map of a large codebase.
+- **With `new::project-scout`**: Check `<docs_dir>/README.md` or search `<docs_dir>/` with `rg` first; invoke
+  `new::project-scout` before Round 2 planning questions when neither agent nor user has a fresh map of a large codebase.

@@ -17,8 +17,8 @@ Use this adapter on Codex, Cursor, OpenCode, or any host not listed in [README.m
 - **Structured user prompts**: Present numbered options in plain chat text when no interactive question tool exists.
 - **Web search**: Cite canonical book titles, official documentation page headings, and exact search keywords rather
   than unverified URLs when web search is unavailable.
-- **Pre-scan script (`new::project-scout`)**: Run `<plugin-root>/scripts/scout_prescan.py` when `python3` and the script
-  are
-  accessible. Otherwise run the batched read-only `git` or pruned `find` fallback documented
-  in [../agents/project-scout.md](../agents/project-scout.md) in Direct Single-Agent Path, and return the compact
-  handoff summary in your final text reply.
+- **Layer 1 CLI (`new::project-scout`)**: Run `<plugin-root>/scripts/scout_prescan.py` (`prescan`, `doctor`, `sync`,
+  or `check`, with co-located `scripts/scout/`) when Python 3.11+ and the script are accessible. Otherwise run the
+  batched read-only `git` or pruned `find` fallback documented in
+  [../agents/project-scout.md](../agents/project-scout.md) in single-agent mode, and return the compact handoff summary
+  in your final text reply.

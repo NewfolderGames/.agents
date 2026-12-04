@@ -72,8 +72,12 @@ every row below as a required prerequisite rather than optional reading:
 | Any IDE MCP tool call (`idea`, `jetbrains_air_ide`, `intellij-index`, or `intellij-debugger`; use built-in file/shell tools first) | `new::tools-ide` ([../skills/tools-ide/SKILL.md](../skills/tools-ide/SKILL.md)) | Built-in-first policy, domain server routing, MCP `CAUTION` gates, live-schema precedence, server guides |
 | Drafting or editing substantive docs, boundary docblocks, dense rationale blocks, or Korean docs | `new::docs` ([../skills/docs/SKILL.md](../skills/docs/SKILL.md)) | Practical Software STE, anti-slop discipline, Korean declarative guide |
 | User explicitly names `new::ask` or asks for deep multi-round questioning or execution check-ins | `new::ask` ([../skills/ask/SKILL.md](../skills/ask/SKILL.md)) | 3-axis kickoff calibration and multi-round interrogation override |
-| Onboarding an unfamiliar repository or mapping a subsystem's conventions | `new::project-scout` ([../agents/project-scout.md](../agents/project-scout.md)) | Read-only pre-scan and worker fan-out (invoke `new::project-scout`, not `project-scout-worker`) |
+| Onboarding an unfamiliar repository or refreshing opted-in living docs | `new::project-scout` ([../agents/project-scout.md](../agents/project-scout.md)) | Single read-only Layer 2 scout (`full` and `sync-delta` profiles), bounded `intellij-index` probes, scratch drafts |
 | Writing scratch files, host artifacts, structured prompts, MCP calls, or launching subagents | Active adapter in [../harnesses/README.md](../harnesses/README.md) | Host paths, tool names, and subagent model flags |
+
+For fast repository orientation before spawning `new::project-scout`, inspect `<docs_dir>/README.md` if present, search
+`<docs_dir>/` with `rg`, or run `scout_prescan.py doctor` directly. In opted-in repositories containing a
+`[project_scout]` `docs.toml`, review `new::project-scout` scratch drafts before merging updates into tracked pages.
 
 ## 2. Modes, Artifacts, Toolchain, and Git Hygiene
 

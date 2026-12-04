@@ -27,9 +27,11 @@ Use this adapter when running inside Claude Code (`Read`/`Edit`/`Write`/`Bash`/`
 
 ## 4. Subagents (`new::project-scout`)
 
-- Select a fast, lightweight model tier (such as Haiku) when spawning `new::project-scout` and
-  `new::project-scout-worker` via
-  `Agent`.
-- Locate the pre-scan script at `<plugin-root>/scripts/scout_prescan.py`.
+- Use the primary model tier when spawning `new::project-scout` via `Agent` for `full` and `sync-delta` profiles. Select
+  a fast tier (such as Haiku) only when passing `--no-ide` for a convention-only scan.
+- Locate the Layer 1 CLI at `<plugin-root>/scripts/scout_prescan.py` (with co-located `scripts/scout/`). It supports
+  `prescan` (default), `doctor`, `sync`, and `check`.
+- Pass an external scratch file `OutputPath` for external repositories or an external scratch directory for opted-in
+  multi-file living-map drafts.
 - When no separate inter-agent messaging tool is exposed, return the compact handoff summary as the subagent's final
   response.
