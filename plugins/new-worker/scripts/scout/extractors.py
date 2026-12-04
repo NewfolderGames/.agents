@@ -193,11 +193,13 @@ _CS_METHOD_NAME_RE = re.compile(
 )
 
 _GO_MAIN_RE = re.compile(r"^func\s+(main)\s*\(\s*\)")
-_GO_HTTP_HANDLE_RE = re.compile(r"\.Handle(?:Func)?\s*\(\s*\"([^\"]+)\"")
-_GO_ROUTER_METHOD_RE = re.compile(
-    r"\.(GET|POST|PUT|PATCH|DELETE|Get|Post|Put|Patch|Delete)\s*\(\s*\"([^\"]+)\""
+_GO_HTTP_HANDLE_RE = re.compile(
+    r'\.Handle(?:Func)?\s*\(\s*"((?:(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\s+)?/[^"]*)"\s*,'
 )
-_GO_COBRA_RE = re.compile(r"Use:\s*\"([^\"]+)\"")
+_GO_ROUTER_METHOD_RE = re.compile(
+    r'\.(GET|POST|PUT|PATCH|DELETE|Get|Post|Put|Patch|Delete)\s*\(\s*"(/[^"]*)"\s*,'
+)
+_GO_COBRA_RE = re.compile(r'Use:\s*"([^"]+)"')
 
 _JVM_MAIN_RE = re.compile(
     r"^\s*(?:public\s+static\s+void\s+(main)\s*\(|(?:suspend\s+)?fun\s+(main)\s*\()"

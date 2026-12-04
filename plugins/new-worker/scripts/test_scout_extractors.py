@@ -209,6 +209,32 @@ class ScoutExtractorsTests(unittest.TestCase):
             self.assertIsNone(extracted)
             self.assertTrue(any("oversized_file_skipped:src/huge.ts" in ev for ev in truncations))
 
+    def test_go_router_ignores_query_and_header_get_calls(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "go-routes"
+            repo.mkdir()
+            _write_files(
+                repo,
+                {
+                    "app/web/handler.go": (
+                        "package web\n"
+                        "func Attach(r Router, w ResponseWriter, req *Request) {\n"
+                        '    _ = req.URL.Query().Get("stb_sn")\n'
+                        '    _ = req.Header.Get("Authorization")\n'
+                        '    _, _ = http.Get("https://example.com/health")\n'
+                        '    r.Get("/v1/stations", listStations)\n'
+                        '    mux.HandleFunc("POST /v1/ping", ping)\n'
+                        "}\n"
+                    )
+                },
+            )
+            truncations: list[str] = []
+            extracted = extract_file(repo, "app/web/handler.go", truncations)
+            self.assertIsNotNone(extracted)
+            assert extracted is not None
+            labels = [ep.label for ep in extracted.entrypoints]
+            self.assertEqual(labels, ["GET /v1/stations", "HTTP POST /v1/ping"])
+
 
 if __name__ == "__main__":
     unittest.main()
