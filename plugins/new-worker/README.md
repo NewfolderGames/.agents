@@ -7,7 +7,7 @@ IntelliJ IDE MCP escalation, and read-only repository scouting.
 ## Prerequisites
 
 - `ripgrep` (`rg`) for fast text search
-- `python3` for batch scripts and `scripts/scout_prescan.py`
+- `python3` (Python 3.11+ required for stdlib `tomllib`) for batch scripts and `scripts/scout_prescan.py`
 - Optional: IDE MCP servers for `new::tools-ide`:
   - Built-in JetBrains IDE MCP server (`idea` or `jetbrains_air_ide`)
   - `intellij-index`: requires the [IDE Index MCP Server](https://plugins.jetbrains.com/plugin/29174-ide-index-mcp-server) plugin
@@ -22,9 +22,8 @@ IntelliJ IDE MCP escalation, and read-only repository scouting.
 | `rules/AGENTS.md`                | Always-on rules covering precedence, safety and premise-verification gates, Pre-Action Skill and Adapter Gate, Mode 1 chat flow, incremental Git hygiene, toolchain defaults, and prose baseline |
 | `guidelines/AGENTS.md`           | Junie-compatible copy of `rules/AGENTS.md` auto-loaded when installed as a Junie marketplace extension                                                          |
 | `harnesses/`                     | Host adapters (`README.md`, `antigravity.md`, `junie.md`, `claude-code.md`, `generic.md`) mapping abstract capabilities to host tools                           |
-| `scripts/`                       | Zero-dependency repository pre-scan CLI (`scout_prescan.py`) and unit tests (`test_scout_prescan.py`) owned by `new::project-scout`                             |
-| `agents/project-scout.md`        | `new::project-scout`: Repository-read-only scout orchestrator with single-pass pre-scan and parallel worker fan-out                                             |
-| `agents/project-scout-worker.md` | `new::project-scout-worker`: Read-only partition analyst started by `new::project-scout` with disjoint file assignments                                         |
+| `scripts/`                       | Zero-dependency Python 3.11+ Layer 1 orientation CLI (`scout_prescan.py` wrapper + `scout/` package supporting `prescan`, `doctor`, `sync`, and `check`) plus unit and benchmark tests (`test_scout_*.py`) |
+| `agents/project-scout.md`        | `new::project-scout`: Single read-only Layer 2 orientation and living-map analyst (`full` and `sync-delta` profiles, `<docs_dir>/docs.toml` opt-in, hub-plus-subdirectory layout, and bounded `intellij-index` wiring probes) |
 | `skills/ask/`                    | `new::ask`: Explicit-activation questioning workflow for multi-round planning interrogation and configurable execution check-ins                                |
 | `skills/code/`                   | `new::code`: Project-first coding workflow for skeleton-first stubs, deletable architecture, caller-focused errors, tests, and native doc comments plus disclosed `references/` (`untangling.md`, `error-design.md`, `doc-comments.md`, `language-conventions.md`, `examples.md`) |
 | `skills/docs/`                   | `new::docs`: Practical Software STE and anti-compression readability rules plus `references/` for slop substitutions, templates, and Korean                     |

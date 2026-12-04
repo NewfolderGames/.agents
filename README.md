@@ -7,8 +7,8 @@ each plugin can be enabled or installed independently.
 
 | Plugin                | Path                                                              | Scope                                                                                                                | Bundled Skills & Subagents                                                                        |
 |-----------------------|-------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
-| **new-worker**        | [plugins/new-worker/](plugins/new-worker/README.md)               | Core safety gates, Mode 1 chat flow, incremental Git hygiene, project-first coding defaults, documentation, IDE escalation, and repo scouting | `new::ask`, `new::code`, `new::docs`, `new::tools-ide`, `new::project-scout`, `new::project-scout-worker` |
-| **new-personal**      | [plugins/new-personal/](plugins/new-personal/README.md)           | Empty placeholder reserved for future personal engineering overrides and skills                                                               | None (empty for now)                                                                                           |
+| **new-worker**        | [plugins/new-worker/](plugins/new-worker/README.md)               | Core safety gates, Mode 1 chat flow, incremental Git hygiene, project-first coding defaults, documentation, IDE escalation, and two-layer repo orientation | `new::ask`, `new::code`, `new::docs`, `new::tools-ide`, `new::project-scout` |
+| **new-personal**      | [plugins/new-personal/](plugins/new-personal/README.md)           | Personal engineering defaults and `res/docs/` living-map repository initialization                                                                         | `new::personal-scout-init`                                                   |
 | **new-framework-web** | [plugins/new-framework-web/](plugins/new-framework-web/README.md) | Web frontend framework and stylesheet conventions                                                                    | `new::rscss`                                                                                      |
 | **new-learning**      | [plugins/new-learning/](plugins/new-learning/README.md)           | Self-learning DIY coaching (`guide` and `active` Socratic pair-coding modes)                                         | `new::learning-diy`                                                                               |
 
@@ -46,7 +46,7 @@ OpenCode).
 ## Prerequisites
 
 - `ripgrep` (`rg`) for fast text search
-- `python3` for batch scripts, structural analysis, and `plugins/new-worker/scripts/scout_prescan.py`
+- `python3` (Python 3.11+ required for stdlib `tomllib`) for batch scripts, structural analysis, and the Layer 1 orientation CLI (`plugins/new-worker/scripts/scout_prescan.py`: `prescan`, `doctor`, `sync`, `check`)
 - `pnpm` as the default Node.js package manager when a project lockfile does not specify one
 - Optional: IDE MCP servers for `new::tools-ide`:
   - Built-in JetBrains IDE MCP server (`idea` or `jetbrains_air_ide`)

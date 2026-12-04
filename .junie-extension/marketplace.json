@@ -12,8 +12,8 @@
     {
       "name": "new-worker",
       "source": "./plugins/new-worker",
-      "description": "Harness-agnostic agent execution bundle covering operational safety gates, Mode 1 chat flow, host-native artifact workflows, incremental Git hygiene, bulk questioning (new::ask), project-first coding and skeleton-first workflows (new::code), Practical Software STE documentation (new::docs), IDE MCP routing and server guides (new::tools-ide), and repository scouting (new::project-scout).",
-      "version": "3.4.1",
+      "description": "Harness-agnostic agent execution bundle covering operational safety gates, Mode 1 chat flow, host-native artifact workflows, incremental Git hygiene, bulk questioning (new::ask), project-first coding and skeleton-first workflows (new::code), Practical Software STE documentation (new::docs), IDE MCP routing and server guides (new::tools-ide), and two-layer repository orientation and living maps (new::project-scout with prescan, doctor, sync, and check CLI).",
+      "version": "3.5.0",
       "author": {
         "name": "NewfolderGames"
       },
@@ -34,15 +34,17 @@
     {
       "name": "new-personal",
       "source": "./plugins/new-personal",
-      "description": "Empty placeholder plugin reserved for future personal engineering overrides and skills.",
-      "version": "2.0.0",
+      "description": "Personal engineering defaults and skills, including res/docs/ living-map initialization (new::personal-scout-init) for owned repositories.",
+      "version": "2.1.0",
       "author": {
         "name": "NewfolderGames"
       },
       "category": "engineering",
       "homepage": "https://github.com/NewfolderGames/.agents/tree/main/plugins/new-personal",
       "keywords": [
-        "personal"
+        "personal",
+        "scout",
+        "documentation"
       ]
     },
     {
