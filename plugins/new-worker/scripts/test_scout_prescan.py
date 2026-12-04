@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for scout_prescan.py covering invariants, modes, and fallbacks."""
+"""Backward-compatibility and security regression tests for scout_prescan.py."""
 
 from __future__ import annotations
 
@@ -16,30 +16,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import scout_prescan
-
-
-def _git(repo: Path, *args: str) -> str:
-    proc = subprocess.run(
-        ["git", "-C", str(repo), *args],
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-        check=True,
-    )
-    return proc.stdout
-
-
-def _init_git_repo(repo: Path) -> None:
-    _git(repo, "init")
-    _git(repo, "config", "user.name", "Test Author")
-    _git(repo, "config", "user.email", "test@example.com")
-
-
-def _write_files(repo: Path, files: dict[str, str]) -> None:
-    for rel, content in files.items():
-        target = repo / rel
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(content, encoding="utf-8")
+from test_scout_helpers import _git, _init_git_repo, _write_files
 
 
 class ScoutPrescanTests(unittest.TestCase):
@@ -55,7 +32,15 @@ class ScoutPrescanTests(unittest.TestCase):
                     ".env.example": "PORT=3000\n",
                     ".env": "SECRET=do-not-leak\n",
                     ".env.local": "SECRET=local-leak\n",
+                    ".envrc": "export SECRET=direnv-leak\n",
+                    "appsettings.json": '{"Logging": {"LogLevel": {"Default": "Information"}}}\n',
+                    "appsettings.example.json": '{"ConnectionStrings": {"Db": "example"}}\n',
+                    "appsettings.Production.json": '{"ConnectionStrings": {"Db": "prod-secret"}}\n',
+                    "secrets.json": '{"apiKey": "secret-val"}\n',
+                    "local.properties": "sdk.dir=/secret/path\n",
                     "certs/tls.pem": "PRIVATE KEY DATA\n",
+                    "certs/app.keystore": "KEYSTORE DATA\n",
+                    "certs/key.p8": "APNS KEY DATA\n",
                     "keys/id_rsa": "RSA PRIVATE KEY\n",
                     ".npmrc": "//registry.npmjs.org/:_authToken=secret\n",
                     "config/service-account-prod.json": '{"private_key": "secret"}\n',
@@ -71,26 +56,37 @@ class ScoutPrescanTests(unittest.TestCase):
 
             inventory, _ = scout_prescan.collect_inventory(repo, is_git=True)
             self.assertIn(".env.example", inventory)
+            self.assertIn("appsettings.json", inventory)
+            self.assertIn("appsettings.example.json", inventory)
             self.assertIn("src/app.py", inventory)
 
             excluded = (
                 ".env",
                 ".env.local",
+                ".envrc",
+                "appsettings.Production.json",
+                "secrets.json",
+                "local.properties",
                 "certs/tls.pem",
+                "certs/app.keystore",
+                "certs/key.p8",
                 "keys/id_rsa",
                 ".npmrc",
                 "config/service-account-prod.json",
                 ".aws/credentials",
             )
             assigned_all = [
-                f for part in result.partition_plan.partitions for f in part.assigned_files
+                f for sub in result.subsystems for f in sub.representative_files
             ]
+            digest_without_templates = digest.replace(".env.example", "")
             for secret_path in excluded:
                 self.assertNotIn(secret_path, inventory)
                 self.assertNotIn(secret_path, assigned_all)
-                self.assertNotIn(secret_path, digest)
+                self.assertNotIn(secret_path, digest_without_templates)
             self.assertNotIn("do-not-leak", digest)
+            self.assertNotIn("prod-secret", digest)
             self.assertNotIn("aws_secret_access_key", digest)
+            self.assertGreaterEqual(result.provenance.secrets_skipped_count, len(excluded))
 
     def test_out_guard_rejects_in_repo_and_allows_external(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -119,7 +115,7 @@ class ScoutPrescanTests(unittest.TestCase):
                 text=True,
                 check=False,
             )
-            self.assertNotEqual(proc_fail.returncode, 0)
+            self.assertEqual(proc_fail.returncode, 2)
             self.assertFalse(in_repo_out.exists())
 
             ext_out = external_dir / "prescan.md"
@@ -141,7 +137,7 @@ class ScoutPrescanTests(unittest.TestCase):
             self.assertTrue(ext_out.is_file())
             self.assertIn("## Shared Repo Digest", ext_out.read_text(encoding="utf-8"))
 
-    def test_small_repo_selects_single_mode(self) -> None:
+    def test_small_repo_builds_subsystem_samples(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp) / "small-repo"
             repo.mkdir()
@@ -158,14 +154,14 @@ class ScoutPrescanTests(unittest.TestCase):
             _git(repo, "commit", "-m", "feat: initialize small repo")
 
             result = scout_prescan.run_prescan(repo, is_git=True)
-            self.assertEqual(result.partition_plan.mode, "single")
-            self.assertEqual(result.partition_plan.strategy, "direct")
-            self.assertEqual(len(result.partition_plan.partitions), 1)
-            self.assertTrue(result.git_state.is_git)
-            self.assertTrue(result.git_patterns.commit_subjects)
-            self.assertIn("feat: initialize small repo", result.git_patterns.commit_subjects[0])
+            self.assertEqual(result.schema_version, 2)
+            self.assertEqual(len(result.subsystems), 1)
+            self.assertTrue(result.subsystems[0].representative_files)
+            self.assertTrue(result.git.is_git)
+            self.assertTrue(result.conventions.commit_subjects)
+            self.assertIn("feat: initialize small repo", result.conventions.commit_subjects[0])
 
-    def test_monorepo_selects_subsystem_fanout_with_shared_skeletons_and_no_overlap(self) -> None:
+    def test_monorepo_detects_workspaces_and_shared_skeletons(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp) / "mono"
             repo.mkdir()
@@ -195,26 +191,21 @@ class ScoutPrescanTests(unittest.TestCase):
             _git(repo, "commit", "-m", "chore: scaffold monorepo")
 
             result = scout_prescan.run_prescan(repo, is_git=True)
-            plan = result.partition_plan
-            self.assertEqual(plan.mode, "fanout")
-            self.assertEqual(plan.strategy, "subsystem")
-            self.assertGreaterEqual(len(plan.partitions), 3)
+            self.assertGreaterEqual(len(result.subsystems), 3)
 
-            # Verify shared symbol skeletons extracted from packages/shared.
             skeleton_paths = [s.path for s in result.shared_skeletons]
             self.assertTrue(any(p.startswith("packages/shared/") for p in skeleton_paths))
             digest = scout_prescan.render_digest_markdown(result, 12000)
             self.assertIn("### Shared Symbol Index", digest)
             self.assertIn("export interface SharedModel", digest)
 
-            # Verify pairwise disjoint assigned files and owned prefixes.
             seen_files: set[str] = set()
             seen_prefixes: set[str] = set()
-            for part in plan.partitions:
-                for path in part.assigned_files:
+            for sub in result.subsystems:
+                for path in sub.representative_files:
                     self.assertNotIn(path, seen_files)
                     seen_files.add(path)
-                for pref in part.owned_prefixes:
+                for pref in sub.prefixes:
                     self.assertNotIn(pref, seen_prefixes)
                     seen_prefixes.add(pref)
 
@@ -233,16 +224,30 @@ class ScoutPrescanTests(unittest.TestCase):
             _git(repo, "commit", "-m", "feat: add core modules and tests")
 
             result = scout_prescan.run_prescan(repo, is_git=True)
-            plan = result.partition_plan
-            self.assertEqual(plan.mode, "fanout")
-            self.assertEqual(plan.strategy, "concern")
+            all_reps = [f for sub in result.subsystems for f in sub.representative_files]
+            self.assertEqual(len(all_reps), len(set(all_reps)))
+            self.assertTrue(any(p.startswith("src/") for p in all_reps))
+            self.assertTrue(any(p.startswith("tests/") for p in all_reps))
 
-            by_name = {part.name: set(part.assigned_files) for part in plan.partitions}
-            self.assertIn("production-core", by_name)
-            self.assertIn("tests-and-fixtures", by_name)
-            self.assertEqual(by_name["production-core"] & by_name["tests-and-fixtures"], set())
-            self.assertTrue(all(p.startswith("src/") for p in by_name["production-core"]))
-            self.assertTrue(all(p.startswith("tests/") for p in by_name["tests-and-fixtures"]))
+            # Verify legacy CLI flags remain accepted cleanly.
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPT_DIR / "scout_prescan.py"),
+                    "--repo",
+                    str(repo),
+                    "--fanout-threshold",
+                    "100",
+                    "--max-workers",
+                    "3",
+                ],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertIn("## Subsystem Sample Plan", proc.stdout)
 
     def test_scope_narrowing_switches_monorepo_to_single_mode(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -259,10 +264,8 @@ class ScoutPrescanTests(unittest.TestCase):
             _git(repo, "commit", "-m", "feat: add workspaces")
 
             result = scout_prescan.run_prescan(repo, is_git=True, scope="apps/web")
-            plan = result.partition_plan
-            self.assertEqual(plan.mode, "single")
-            self.assertEqual(plan.strategy, "scoped")
-            assigned = plan.partitions[0].assigned_files
+            self.assertEqual(len(result.subsystems), 1)
+            assigned = result.subsystems[0].representative_files
             self.assertTrue(assigned)
             self.assertTrue(all(p.startswith("apps/web/") for p in assigned))
 
@@ -272,7 +275,6 @@ class ScoutPrescanTests(unittest.TestCase):
             repo.mkdir()
             _init_git_repo(repo)
 
-            # Older normal feature commit touching 2 files.
             _write_files(
                 repo,
                 {
@@ -283,7 +285,6 @@ class ScoutPrescanTests(unittest.TestCase):
             _git(repo, "add", ".")
             _git(repo, "commit", "-m", "feat: implement core feature")
 
-            # Newer bulk formatting commit touching 45 files.
             bulk_files = {
                 f"src/bulk_{idx:02d}.py": f"VAL_{idx} = {idx}\n" for idx in range(45)
             }
@@ -292,9 +293,9 @@ class ScoutPrescanTests(unittest.TestCase):
             _git(repo, "commit", "-m", "style: bulk reformat 45 files")
 
             result = scout_prescan.run_prescan(repo, is_git=True, max_recent=60)
-            self.assertEqual(result.recent.recent_files[:2], ["src/feature_a.py", "src/feature_b.py"])
-            self.assertTrue(result.recent.bulk_commits)
-            self.assertIn("bulk reformat 45 files", result.recent.bulk_commits[0])
+            self.assertEqual(result.recent_files[:2], ["src/feature_a.py", "src/feature_b.py"])
+            self.assertTrue(result.bulk_commits)
+            self.assertIn("bulk reformat 45 files", result.bulk_commits[0])
 
     def test_non_git_directory_uses_mtime_fallback(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -315,10 +316,10 @@ class ScoutPrescanTests(unittest.TestCase):
             resolved_root, is_git = scout_prescan.resolve_repo_root(str(repo))
             self.assertFalse(is_git)
             result = scout_prescan.run_prescan(resolved_root, is_git=is_git)
-            self.assertFalse(result.git_state.is_git)
-            self.assertEqual(result.git_state.status_summary, "Not a Git repository")
+            self.assertFalse(result.git.is_git)
+            self.assertEqual(result.git.dirty_summary, "Not a Git repository")
             self.assertEqual(
-                result.recent.recent_files,
+                result.recent_files,
                 ["src/newest.py", "src/newer.py", "src/old.py"],
             )
             self.assertTrue(any("mtime fallback" in g for g in result.gaps))
@@ -368,10 +369,31 @@ class ScoutPrescanTests(unittest.TestCase):
                 check=False,
             )
             self.assertEqual(proc.returncode, 0, proc.stderr)
-            digest_section, _, partition_section = proc.stdout.partition("\n\n## Partition Plan")
-            self.assertTrue(partition_section)
+            digest_section, _, plan_section = proc.stdout.partition("\n\n## Subsystem Sample Plan")
+            self.assertTrue(plan_section)
             self.assertLessEqual(len(digest_section.encode("utf-8")), 1500)
             self.assertIn("[digest truncated to byte budget]", digest_section)
+
+    def test_symlink_escape_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            outside = base / "outside-secret.txt"
+            outside.write_text("TOP_SECRET_EXTERNAL_DATA\n", encoding="utf-8")
+
+            repo = base / "symlink-repo"
+            repo.mkdir()
+            _init_git_repo(repo)
+            _write_files(repo, {"src/ok.py": "def ok() -> int:\n    return 1\n"})
+            escape_link = repo / "src" / "escape.py"
+            escape_link.symlink_to(outside)
+
+            _git(repo, "add", ".")
+            _git(repo, "commit", "-m", "feat: add symlink")
+
+            self.assertFalse(scout_prescan.is_safe_repo_file(repo, "src/escape.py"))
+            inventory, _ = scout_prescan.collect_inventory(repo, is_git=True)
+            self.assertIn("src/ok.py", inventory)
+            self.assertNotIn("src/escape.py", inventory)
 
 
 if __name__ == "__main__":
