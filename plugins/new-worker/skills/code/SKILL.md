@@ -1,163 +1,55 @@
 ---
 name: new::code
 description: >-
-  Mandatory coding workflow: read before the first code edit, new module, bug
-  fix, refactor, or code review. Enforces project-first conventions,
-  skeleton-first stubs with incremental commits, deletable module boundaries,
-  caller-focused error design, regression tests, and native declaration doc
-  comments.
+  Coding, refactoring, and doc-comment workflow: read before writing, editing,
+  or reviewing code or documentation.
 ---
 
-# Code Architecture, Readable Clarity, and Deletable Design
+# Coding and Documentation Defaults
 
-Write direct, maintainable code with low cognitive overhead so a human developer can read it on one pass, extend it
-without friction, and replace or delete any feature cleanly.
+## Project Style First
+- Read the repo's guides (`AGENTS.md`, `CLAUDE.md`, `README.md`, linter and formatter configs) and 2 to 3 neighboring files before editing.
+- Match existing directory layout, naming, idioms, doc style, and language. Everything below applies only where the repo defines no local standard.
 
-## 1. Project Conventions First
+## Simple, Readable, Deletable Code (KISS)
+- Write straightforward code that a human pair-programmer can read in one pass without chasing layers.
+- Less is more: nothing left to delete beats nothing left to add. Code does not live forever, but technical debt does.
+- When you hit weird, tangled, or questionable code or architecture, ask why it exists first. If there is no strong constraint behind it, explain why it is harmful and suggest deleting or replacing it instead of patching around it.
+- Co-locate code that changes together so replacing or deleting a feature removes one file or folder. Keep domain logic free of volatile outer adapters.
+- Skip pass-through wrappers and speculative abstractions. Leave a small duplicated block alone until multiple real callers share one real contract.
+- Validate and return early at the top of functions. Keep the happy path flat without `else` after `return`, `break`, `continue`, or `throw`.
+- Use clear, positive names (`isEnabled`, `retryBudgetMs`) and tagged unions or enums instead of loose boolean flags.
+- Separate distinct phases with blank lines and run the repo formatter and linter after edits.
+- Format functional chains (`.filter()`, `.map()`, iterators, streams) one step per line, and pull complex predicates into named helpers or plain loops.
+- When compact code (a regex, macro, reflection, or bit packing) beats 100+ lines of boilerplate, isolate it in one function or macro and document why and how it works.
 
-Follow `rules/AGENTS.md` Section 1.1 precedence before applying Sections 2 through 5:
+## Skeleton-First for Non-Trivial Work
+- For multi-function modules or multi-file changes, declare types, interfaces, signatures, doc comments, and loud-failing `TODO` stubs first (`todo!()`, `NotImplementedError`, `throw new Error("TODO: ...")`, etc.).
+- Verify compilation or type-checking before filling in bodies slice by slice, deleting each stub and committing once its tests pass.
+- Implement directly for small, localized edits or bug fixes.
 
-1. **Read repository guides and configs first**: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `README.md`, `CONTRIBUTING.md`,
-   `.editorconfig`, and linter or formatter configs override every default in this skill.
-2. **Match neighboring files and Git history**: Read 2 to 3 adjacent files in the same package before writing new code,
-   and inspect recent `git log` history before committing.
-3. **Apply Sections 2 through 5 as defaults** only where the target repository defines no local standard.
+## Error Design
+- Return narrow, domain-specific error types from libraries; keep dynamic containers (`anyhow`, `eyre`) at top-level application boundaries.
+- Do not leak third-party error types directly into public library APIs. Implement standard error traits (in Rust, `core::error::Error` via `thiserror` 2.x).
+- Parse untrusted input into validated types once at system boundaries so inner code drops repeated checks.
+- Reserve panics and assertions for programmer bugs and violated internal invariants, never untrusted input. Never put secrets or personal data in error messages.
 
----
+## Tests
+- Test observable public behavior and boundary inputs (empty, limits, error cases) rather than mock-heavy private internals.
+- Pair every bug fix with a regression test that fails before the fix and passes after.
+- Fix or delete dead and stale tests during refactors.
 
-## 2. Skeleton-First Workflow and Incremental Commits
+## Doc Comments and Technical Docs
+- Follow the project's existing doc style, templates, and language first.
+- Use native doc comments (`/** ... */`, `///`, Go doc comments, Python docstrings, XML docs) on modules, public symbols, types, constants, macros, and non-obvious helpers so IDE hover shows the contract.
+- Write in a direct, manual-like style: factual, concise, and free of hype or filler. Do not restate parameter names or static types.
+- Explain why and how, not what—especially for invariants, units, failure modes, side effects, external quirks, regexes, or macros (add a short example only when genuinely helpful).
+- Stay consistent with codebase terminology (one term per concept) and do not invent new terms or undefined labels. Update or delete comments in the same edit when code changes.
 
-Use skeleton-first implementation for non-trivial features, multi-function modules, and multi-file refactors. Implement
-directly for trivial single-function edits or localized bug fixes.
+## Korean Docs and Comments
+- Follow the repo's Korean doc convention first.
+- Otherwise use consistent formal declarative style (`~한다`, `~이다`) without conversational (`~해요`) or imperative (`~하라`) endings, and keep an objective, factual tone.
+- Keep sentences short, avoid double passives (`~되어진다`), define key English terms or acronyms on first use, and keep code identifiers untranslated in backticks.
 
-### 2.1 Four-Step Skeleton-First Sequence
-
-1. **Define types, interfaces, and signatures first**: Create module files, domain types, narrow error types, and
-   function or method signatures before writing implementation bodies.
-   - *Done when*: Every public contract and call-site signature is declared.
-2. **Attach native doc comments and resumable `TODO` stubs**: Document each declaration's contract (inputs, invariants,
-   return semantics, and failure modes) in the language's native doc-comment format. Inside each unfinished body, add
-   one concise `TODO` comment (under 20 words) plus the language's idiomatic unimplemented marker (for exact markers by
-   language, read [references/language-conventions.md](references/language-conventions.md)).
-   - *Done when*: Every unfinished body compiles and fails loudly if called prematurely.
-3. **Verify skeleton compilation**: Run the project's compiler or type checker (`tsc --noEmit`, `cargo check`,
-   `go build`, or IDE build).
-   - *Done when*: Compilation or type-checking exits `0` with zero signature mismatches.
-4. **Fill in bodies slice by slice**: Replace one cohesive function or vertical slice at a time, delete its temporary
-   `TODO` stub, and run targeted tests and linters.
-   - *Done when*: Targeted tests and linters pass, and a search across touched files confirms zero temporary `TODO`
-     stubs or unimplemented markers remain (unless the user explicitly requested deferred stubs).
-
-### 2.2 Resuming Paused Sessions and Committing Slices
-
-- **Resume from stubs**: When resuming an interrupted session, search touched modules for remaining `TODO` comments and
-  unimplemented markers first to recover unfinished slices before editing.
-- **Commit incrementally** (per `rules/AGENTS.md` Section 2.4): Commit the compiling skeleton after Step 3 when
-  repository hooks permit stubs, then commit each implemented slice once its targeted tests pass. When hooks require
-  passing tests on every commit or unrelated dirty files exist in an IntelliJ workspace, read `new::tools-ide`
-  before calling `*_changelist` tools to separate pending slices.
-
----
-
-## 3. Core Engineering Invariants
-
-### 3.1 Deletable Architecture ("Nothing Left to Remove")
-
-1. **Co-locate by co-change**: Structure features so replacing or deleting a feature removes one file or folder rather
-   than editing eight shared layers. Keep stable domain modules free of volatile outer adapters.
-2. **Trace data flow directly**: Avoid pass-through controllers, services, managers, or wrappers that forward arguments
-   unchanged without adding invariants.
-3. **Earn every abstraction**: Keep a short 5-to-10 line snippet duplicated across two callers until multiple real
-   callers or implementations share one true domain contract. When assumptions shift, reshape the module directly
-   instead of adding mode flags.
-
-### 3.2 Twenty Explained Lines Beat 200 Verbose Lines
-
-1. **Use expressive features where they cut ceremony**: Compact regexes, macros, reflection dispatchers, bitwise
-   packing, and tight domain algorithms beat 200 lines of hand-rolled boilerplate when isolated behind one clear
-   function, type, or macro boundary.
-2. **Attach *why* and *how* in the native doc comment**: Record why the mechanism is used, how it works step by step
-   (capture groups, expansion sketch, lookup contract), and concrete input/output examples. Keep ordinary business logic
-   direct and readable. For side-by-side patterns, read [references/examples.md](references/examples.md).
-
-### 3.3 Functional Pipelines in Readable Chunks
-
-1. Place one pipeline stage per line (`.filter()`, `.map()`, Rust iterators, Java streams).
-2. Extract non-trivial predicates and transforms into named functions (`isSettledInvoice`, `toLedgerRow`).
-3. Split long pipelines or domain-meaning transitions into 2 to 3 named milestone variables (`activeSubscriptions` ->
-   `chargesByAccount`).
-
----
-
-## 4. Rhythm, Guard Clauses, Types, and Error Design
-
-### 4.1 Spacing, Guards, and Naming
-
-1. **Vertical rhythm**: Separate variable setup, control-flow blocks, distinct procedural phases, and final `return`
-   statements with blank lines. Run the repository's configured formatter and linter after edits (for unconfigured
-   language defaults, read [references/language-conventions.md](references/language-conventions.md)).
-2. **Early guard returns**: Validate inputs, permissions, and error cases at the top of the function and return early.
-   Keep the success path at base indentation without `else` after a terminating `return`, `break`, `continue`, or
-   `throw`.
-3. **Clear types and names**: Use intent-revealing identifiers (`invoiceTotalCents`, `retryBudgetMs`), positive boolean
-   names (`isEnabled`, `hasValidToken`, `canPublish`), standard conversion prefixes (`as_*`, `to_*`, `into_*`), and
-   tagged unions or `enum` variants with exhaustive `switch`/`match` instead of loose boolean flags.
-
-### 4.2 Error Design for Callers
-
-When defining, refactoring, or wrapping error types, read [references/error-design.md](references/error-design.md). Keep
-these invariants across every language:
-
-1. **Separate library and application errors**: Return structured, narrow operation-specific error types from libraries;
-   reserve dynamic context containers for top-level application boundaries.
-2. **Reserve panics and assertions for bugs**: Use panics or assertions strictly for internal invariants, never for
-   untrusted or end-user inputs.
-3. **Parse once at boundaries**: Validate untrusted primitives into domain types (`EmailAddress`) at system entry points
-   so downstream code drops repeated checks.
-4. **Speak in domain terms**: Model failures in problem-domain terms, embed third-party causes rather than leaking
-   dependency types, implement standard error traits, and exclude secrets or personal data from error strings.
-
----
-
-## 5. Tests, Untangling, and Declaration Doc Comments
-
-### 5.1 Test Curation
-
-1. **Assert public behavior**: Test observable outputs, state transitions, and real boundary fakes rather than private
-   wiring or mock-heavy internals.
-2. **Cover boundaries with table-driven cases**: Exercise normal paths, empty inputs, limits, and explicit error
-   variants.
-3. **Reproduce defects with regression tests**: Confirm the root cause in code before patching, and pair every bug fix
-   with a regression test that fails against the buggy code and passes after the fix.
-4. **Remove dead tests**: Fix or delete stale, flaky, or permanently disabled tests during refactors.
-
-### 5.2 Codebase Untangling and Structural Audits
-
-When untangling, cleaning up, or auditing a messy subsystem, read [references/untangling.md](references/untangling.md)
-before editing files. It covers the four coupling smells, the five-step untangling sequence, `python3` structural
-analysis scripts, IDE PSI-safe renames (`new::tools-ide`), and fresh-context read-only audits.
-
-### 5.3 Native Declaration Doc Comments
-
-1. **Use native doc comments on declarations**: Document modules, public symbols, domain types, constants, macros, and
-   non-obvious internal helpers in the language's native doc format (`/** ... */`, `///`, Go doc comments, docstrings,
-   XML docs, PHPDoc) so IDE hover previews surface full contracts. For language syntax and tag matrices, read
-   [references/doc-comments.md](references/doc-comments.md).
-2. **Scale signal to complexity and omit restatements**: Write a crisp one-sentence summary on obvious functions; expand
-   boundary APIs with invariants, units, failure triggers, side effects, cross-links, and examples. Omit comments or tags
-   that repeat identifier names or static types, and delete workaround comments when removing the workaround.
-3. **Reserve inline comments (`//`, `#`)** for short title-case phase headers (`// Input Validation`) and deep why/how
-   rationale on external quirks or concurrency ordering. Read `new::docs` before drafting boundary API docblocks,
-   dense-code rationale blocks, or Korean documentation.
-
----
-
-## 6. Reference Router
-
-| Branch / Need | Reference File |
-|---|---|
-| Unimplemented stub markers or unconfigured TypeScript, React, Go, Rust, or Java idioms | [references/language-conventions.md](references/language-conventions.md) |
-| Defining or refactoring error types (`core::error::Error`, `thiserror` 2.x, cross-language) | [references/error-design.md](references/error-design.md) |
-| Untangling a messy subsystem, coupling smells, structural scripts, or post-refactor audits | [references/untangling.md](references/untangling.md) |
-| Language-specific doc-comment tags, symbol links, and worked declaration examples | [references/doc-comments.md](references/doc-comments.md) |
-| Side-by-side examples of chunked pipelines, explained dense code, deletable modules, and skeletons | [references/examples.md](references/examples.md) |
+## Untangling Messy Code
+- When refactoring or untangling a messy subsystem, read [references/untangling.md](references/untangling.md) first.

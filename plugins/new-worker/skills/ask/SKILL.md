@@ -2,111 +2,28 @@
 name: new::ask
 description: >-
   Explicit multi-round questioning workflow: read ONLY when the user names
-  `new::ask` or explicitly requests thorough multi-round questions, ambiguity
-  interrogation, or execution-phase check-ins. Calibrates cadence, codebase
-  familiarity, and structure stance before deep planning or edits.
+  `new::ask` or explicitly asks for multi-round questions or execution check-ins.
 ---
 
 # Explicit Multi-Round Questioning (`new::ask`)
 
-Interview the user thoroughly during planning and check in at the user's chosen cadence during execution so assumptions,
-project unknowns, conflicting codebase patterns, and design trade-offs are resolved explicitly rather than guessed.
+Only activate when the user explicitly requests `new::ask`, deep ambiguity interrogation, or execution-phase check-ins. Exit automatically when the task finishes or the user asks you to proceed autonomously. Safety and premise-verification rules in `rules/AGENTS.md` stay active at all times.
 
-## 1. Explicit Activation Gate, Precedence, and Exit Boundary
+## Round 1: Kickoff Calibration
+Before deep planning or edits, ask these three calibration questions in one grouped round (use the host's structured prompt tool if available, otherwise numbered chat options):
 
-1. **Explicit activation gate**: Activate this skill when the user explicitly names `new::ask` or explicitly requests
-   multi-round questions, deep ambiguity interrogation, or execution-phase check-ins. For routine requests, follow
-   default Mode 1 rules in `rules/AGENTS.md`.
-2. **Mode 1 questioning override**: While `new::ask` is active, suspend the `rules/AGENTS.md` Section 2.1 Mode 1
-   single-question and brevity limits during questioning rounds so you can ask multi-round grouped questions freely.
-3. **Unconditional safety and prose invariants**: Keep `rules/AGENTS.md` Section 1.2 Operational Safety Gates active at
-   all times (never read or print secrets, and always ask before destructive actions even when execution cadence is
-   `None`). Write all questions and summaries in literal, anti-slop prose matching `rules/AGENTS.md` Section 3.
-4. **Exit boundary**: Deactivate this override automatically when the active task finishes or when the user asks you to
-   stop questioning and proceed autonomously.
+1. Execution-phase check-in cadence: `Frequent` (pause at meaningful choices, edge cases, and slice transitions), `Less frequent` (ask only at major milestones, forks, or surprises), or `None` (front-load everything in planning and execute autonomously except hard blockers or safety gates).
+2. Repository familiarity: `Unfamiliar` (give brief `file:line` context and trade-offs before each question), `Moderate` (cite files briefly, focus on trade-offs and edge cases), or `Deep` (skip intro context and ask dense, direct questions).
+3. Structure and style stance: `Strict existing style` (match current structure and idioms strictly), `Existing style + local cleanup` (stay compatible while improving touched areas), or `New extensible structure` (design a cleaner boundary and confirm migration scope).
 
----
+## Planning Interrogation
+- Inspect relevant code, docs, and configs first so you never ask what files already answer. Check user pointers against actual files and cite `file:line` where code is ambiguous or contradicts assumptions.
+- Ask why first on weird setups or prescribed workarounds (XY check): confirm the real underlying goal and check whether deleting, simplifying, or fixing the root cause is better.
+- Probe across as many grouped rounds (2 to 5 questions per round, recommended option first) as needed until no real ambiguity remains: undocumented rules or constraints, conflicting codebase patterns (`fileA` vs `fileB`), scope and error behavior, and implementation trade-offs calibrated to the user's familiarity.
+- Summarize the locked calibration and decisions before starting edits.
 
-## 2. Kickoff Calibration (Round 1 — Mandatory Before Deep Planning or Edits)
-
-Before asking deep technical questions or editing files, ask these three calibration questions in one grouped round
-using
-the host's structured user prompt tool (see [../../harnesses/README.md](../../harnesses/README.md), or numbered options
-in chat):
-
-1. **Execution-Phase Question Cadence**: How often should the agent pause to ask questions during execution?
-    - **Frequent**: Pause and ask at meaningful implementation choices, edge cases, minor plan-vs-code mismatches, and
-      slice transitions during execution.
-    - **Less frequent**: Continue through routine details and ask only at major milestones, architectural forks,
-      unexpected codebase discoveries, or scope changes.
-    - **None (Plan-only)**: Front-load all questions during the planning phase, then execute autonomously without
-      stopping except for hard blockers, anti-spiral triggers, or Section 1.2 safety gates.
-2. **Project Familiarity**: How familiar are you with this repository?
-    - **Unfamiliar / New**: Provide brief, concrete codebase context (`file:line`, existing pattern, and trade-off
-      summary) before each question so you can decide without inspecting files first.
-    - **Moderately familiar**: Cite relevant modules and files briefly and focus questions on non-obvious behavior, edge
-      cases, and design trade-offs.
-    - **Deeply familiar**: Skip introductory codebase explanations and ask direct, high-density questions focused on
-      intent, constraints, and architecture.
-3. **Implementation Structure and Style Stance**: How should this task shape code structure and style?
-    - **Strictly follow existing structure and style**: Match current directory layout, patterns, abstractions, and
-      conventions strictly, even where older idioms exist.
-    - **Follow existing style, improve local structure**: Stay compatible with repository conventions while improving
-      local modularity, naming, or clarity inside touched areas.
-    - **New structure for future extension**: Design a cleaner, extensible module or architecture boundary for this
-      feature and confirm migration scope and coexistence with legacy code.
-
----
-
-## 3. Plan-Phase Deep Interrogation (Multi-Round)
-
-1. **Inspect before asking**: Read relevant code, guides, and configs first (check `<docs_dir>/README.md` or search
-   `<docs_dir>/` with `rg` before invoking `new::project-scout` on unfamiliar repositories) so you never ask questions
-   that files already answer. Verify any user-provided code pointers, diagnoses, or constraints against repository files
-   before drafting questions around them, and cite exact `file:line` evidence when code is ambiguous or contradicts an
-   assumption.
-2. **Probe all five question dimensions** across as many rounds as needed until no material ambiguity remains:
-    - **Underlying goal versus suggested approach (XY check)**: When the request prescribes a specific workaround, file
-      edit, or mechanism without stating the underlying problem, confirm the true goal first and check whether a
-      simpler or root-cause change solves it better.
-    - **Unknowns about the project**: Undocumented business rules, implicit invariants, external systems or APIs,
-      runtime or deployment constraints, and backward-compatibility requirements.
-    - **Uncertainties observed in the project**: Conflicting patterns (`fileA:line` versus `fileB:line`), dead-looking
-      code, unclear ownership boundaries, missing tests or configs, and risky side effects.
-    - **Unclear or underspecified instructions**: Ambiguous boundaries (`In Scope` versus `Out of Scope`), acceptance
-      criteria, edge cases, error or failure behavior, and non-goals.
-    - **Implementation choices**: Module placement, API or interface contracts, data flow, dependencies, test depth, and
-      migration or extensibility trade-offs calibrated to the selected **Implementation Structure and Style Stance**.
-3. **Questioning mechanics**:
-    - Group 2 to 5 related questions per round using the host's structured user prompt tool (putting a recommended
-      option first with a 1-line rationale whenever feasible) alongside short open questions in chat.
-    - Calibrate explanation depth strictly to the user's selected **Project Familiarity**.
-    - Follow up in additional rounds whenever an answer uncovers a new fork, dependency, or trade-off.
-    - Before leaving planning, summarize the locked calibration (`Cadence`, `Familiarity`, `Structure Stance`) and
-      confirmed decisions.
-
----
-
-## 4. Execution-Phase Questioning Protocol
-
-Apply the locked **Execution-Phase Question Cadence** throughout implementation:
-
-- **`Frequent`**: Ask at natural checkpoints (after scaffolding contracts, before non-trivial modules or slices, and
-  whenever naming, error contracts, edge cases, helper extraction, or plan-vs-code friction arise). Bundle closely
-  related micro-questions into one concise prompt rather than interrupting on every line.
-- **`Less frequent`**: Resolve routine details using the approved plan and structure stance. Pause and ask only at major
-  milestones, unexpected coupling or legacy conflicts, API or data-model shifts, or scope expansion.
-- **`None`**: Do not ask preference or design-refinement questions during execution. Follow the approved plan and
-  structure stance, record minor assumptions for the final summary or report, and stop only for hard blockers, Section
-  1.2 safety gates, or anti-spiral limits (2 to 3 failed fix attempts).
-- **Live cadence adjustment**: Honor mid-execution user overrides immediately (for example, switching from `Frequent` to
-  `Less frequent` or `None`, or requesting closer check-ins on a specific module).
-
----
-
-## 5. Coordination with `new-worker` Skills and Host Artifacts
-
-- **With host planning artifacts**: Record confirmed calibration, key decisions, and remaining assumptions in the
-  active host's native plan or completion summary when applicable.
-- **With `new::project-scout`**: Check `<docs_dir>/README.md` or search `<docs_dir>/` with `rg` first; invoke
-  `new::project-scout` before Round 2 planning questions when neither agent nor user has a fresh map of a large codebase.
+## Execution Cadence
+- `Frequent`: pause at natural checkpoints (after contracts, before non-trivial modules, on edge cases or naming friction), bundling micro-questions instead of stopping every line.
+- `Less frequent`: handle routine details from the approved plan; pause only for milestones, unexpected coupling, API shifts, or scope changes.
+- `None`: execute autonomously from the approved plan and note minor assumptions in the final summary; stop only for blockers, 2 to 3 failed attempts, or safety gates.
+- Honor mid-execution cadence overrides immediately.

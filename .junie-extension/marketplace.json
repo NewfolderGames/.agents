@@ -4,16 +4,16 @@
     "name": "NewfolderGames"
   },
   "metadata": {
-    "description": "Modular, harness-agnostic plugins for AI coding agents covering execution safety, code taste, web stylesheet conventions, and DIY learning.",
-    "version": "1.0.0",
+    "description": "Lean, harness-agnostic plugins for AI coding agents covering project-first coding, IDE MCP tools, web stylesheets, and DIY learning.",
+    "version": "2.0.0",
     "homepage": "https://github.com/NewfolderGames/.agents"
   },
   "extensions": [
     {
       "name": "new-worker",
       "source": "./plugins/new-worker",
-      "description": "Harness-agnostic agent execution bundle covering operational safety gates, Mode 1 chat flow, host-native artifact workflows, incremental Git hygiene, bulk questioning (new::ask), project-first coding and skeleton-first workflows (new::code), Practical Software STE documentation (new::docs), IDE MCP routing and server guides (new::tools-ide), and two-layer repository orientation and living maps (new::project-scout with prescan, doctor, sync, and check CLI).",
-      "version": "3.5.0",
+      "description": "Lean agent execution plugin covering repo-first KISS coding and doc comments (new::code), safety and premise checks, incremental Git, multi-round questioning (new::ask), JetBrains IDE MCP guides (new::tools-ide), and read-only repo orientation and living maps (new::project-scout).",
+      "version": "4.0.0",
       "author": {
         "name": "NewfolderGames"
       },
@@ -32,26 +32,10 @@
       ]
     },
     {
-      "name": "new-personal",
-      "source": "./plugins/new-personal",
-      "description": "Personal engineering defaults and skills, including res/docs/ living-map initialization (new::personal-scout-init) for owned repositories.",
-      "version": "2.1.0",
-      "author": {
-        "name": "NewfolderGames"
-      },
-      "category": "engineering",
-      "homepage": "https://github.com/NewfolderGames/.agents/tree/main/plugins/new-personal",
-      "keywords": [
-        "personal",
-        "scout",
-        "documentation"
-      ]
-    },
-    {
       "name": "new-framework-web",
       "source": "./plugins/new-framework-web",
-      "description": "Web frontend framework and stylesheet guidelines, including RSCSS conventions for scalable CSS and SCSS architecture.",
-      "version": "1.0.2",
+      "description": "Web frontend stylesheet conventions, including RSCSS (new::rscss) when requested or already used in a repository.",
+      "version": "2.0.0",
       "author": {
         "name": "NewfolderGames"
       },
@@ -67,8 +51,8 @@
     {
       "name": "new-learning",
       "source": "./plugins/new-learning",
-      "description": "Self-learning DIY coaching plugin with calibrated study blueprints (guide mode) and chunked Socratic pair coding with tiered hints and explain-back reviews (active mode).",
-      "version": "1.0.2",
+      "description": "Self-learning DIY coaching plugin with calibrated study blueprints (guide mode) and chunked Socratic pair coding (active mode).",
+      "version": "2.0.0",
       "author": {
         "name": "NewfolderGames"
       },

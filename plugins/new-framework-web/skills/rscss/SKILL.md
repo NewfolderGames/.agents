@@ -1,36 +1,24 @@
 ---
 name: new::rscss
 description: >-
-  RSCSS stylesheet architecture (components, `>` elements, `-` variants,
-  layouts, `_` helpers): read before editing CSS or SCSS when the user requests
-  RSCSS or the target repository uses RSCSS naming conventions.
+  RSCSS stylesheet conventions (components, `>` elements, `-` variants,
+  layouts, `_` helpers): read before editing CSS or SCSS when requested or when
+  the repo uses RSCSS.
 ---
 
-# RSCSS (Reasonable System for CSS Stylesheet Structure)
+# RSCSS Conventions
 
-RSCSS organizes UI stylesheets into components, elements, variants, layouts, and helper classes to prevent class name collisions as a project grows.
+Check the repo's existing styling system first. Do not apply RSCSS in codebases using Tailwind, CSS Modules, BEM, or CSS-in-JS unless asked to migrate.
 
-## 1. Project Precedence
+## Core Rules
+1. Name self-contained components with two or more kebab-case words (`.search-form`, `.article-card`, `.alert-box`), appending `-box`, `-card`, `-block`, `-button`, or `-span` if a concept is one word.
+2. Name internal elements with one word (`.title`, `.count`) and select them with the direct child combinator (`> .title`, not descendant `.title` or tag `> h3`) to stop style bleed into nested components.
+3. Prefix component and element variants with a leading dash (`&.-featured`, `> .title.-large`) and attach the modifier class directly on that node.
+4. Never style a nested child component's internals from a parent stylesheet (avoid `.article-card > .vote-box > .up`). Define a variant on the child (`.vote-box.-highlight > .up`) and apply it in markup.
+5. Keep external layout properties (`position`, offsets, `margin`, `float`, and explicit `width`/`height` except fixed avatars/logos) off root components; size and place children from a parent Grid or Flexbox layout. Keep one component per file (`styles/components/<name>.scss`) and stay one nesting level deep (`> .description > .icon` flat).
+6. Prefix rare single-property utility overrides with `_` (`._unmargin`, `._center`) in one `helpers` file using `!important`. Prefer Sass `@use` / `@forward` over deprecated `@import` globs and chained `@extend`.
 
-Check the target repository's existing styling system before applying RSCSS. Do not apply RSCSS in codebases that standardize on Tailwind CSS, CSS Modules, BEM, CSS-in-JS, or another convention unless the user explicitly asks to migrate to RSCSS.
-
----
-
-## 2. Five Core Rules
-
-When writing HTML and CSS/SCSS with RSCSS, obey these five rules:
-
-1. **Components (two or more words, kebab-case)**: Name every self-contained UI block with at least two words separated by a dash (`.search-form`, `.article-card`, `.alert-box`). Append `-box`, `-card`, `-block`, `-button`, or `-span` when one word describes the component, and join namespaces with dashes (`.app-custom-header`).
-2. **Elements (one word + direct child combinator `>`)**: Name internal parts with one word (`.title`, `.field`, `.firstname`) and select them by class name using `>` (`> .title`, not descendant `.title` or tag `> h3`). This rule prevents style bleed when a parent and nested child share an element name such as `.count`.
-3. **Variants (leading dash `-`)**: Prefix component and element modifiers with a single dash (`&.-wide`, `> .title.-small`) and attach the modifier class directly to the target node.
-4. **Nested component customization**: Never style a child component's internals from a parent stylesheet (avoid `.article-header > .vote-box > .up`). Define a variant on the child component (`.vote-box.-highlight > .up`) and apply that variant in the parent markup.
-5. **Reusable component boundaries (one file per component)**: Keep external layout properties off root component selectors: `position`, `top`/`left`/`right`/`bottom`, `margin`, `float`, and explicit `width`/`height` (except on fixed avatars or logos). Place each component in its own file (`styles/components/search-form.scss`) and keep selector depth to one level inside a component block (use flat `> .description > .icon` for sub-elements).
-
----
-
-## 3. Complete Pattern Example (Components, Elements, Variants, and Layout)
-
-Define external sizing and spacing in a parent layout component using modern CSS Grid or Flexbox, while child components define only their internal structure and variants:
+## Pattern Example
 
 ```html
 <section class="article-list">
@@ -46,56 +34,24 @@ Define external sizing and spacing in a parent layout component using modern CSS
 ```
 
 ```scss
-/* styles/components/article-list.scss: defines layout and child placement */
 .article-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
 
-  > .article-card {
-    min-width: 0;
-  }
+  > .article-card { min-width: 0; }
 }
 
-/* styles/components/article-card.scss: reusable component with no outer margins or grid rules */
 .article-card {
-  > .title { /* Direct child element */ }
-  > .title.-large { /* Element variant */ }
-  > .count { /* Does not bleed into .vote-box > .count */ }
-
-  &.-featured { /* Component variant */ }
+  > .title { /* direct child element */ }
+  > .title.-large { /* element variant */ }
+  > .count { /* never bleeds into .vote-box > .count */ }
+  &.-featured { /* component variant */ }
 }
 
-/* styles/components/vote-box.scss: defines its own nested customization variant */
 .vote-box {
-  > .up { /* Base button styles */ }
-  > .count { /* Scoped to .vote-box only */ }
-
-  &.-highlight > .up { /* Variant styling for nested parent contexts */ }
+  > .up { /* base style */ }
+  > .count { /* scoped to .vote-box */ }
+  &.-highlight > .up { /* parent-applied variant */ }
 }
 ```
-
----
-
-## 4. Helper Classes and Legacy Preprocessor Notes
-
-- **Helper classes (leading underscore `_`)**: Prefix single-property utility overrides with `_` (`._unmargin`, `._center`), place them in one `helpers` file, add `!important` so overrides take precedence over component selectors, and use them sparingly.
-- **Preprocessor imports and `@extend`**: Prefer standard Sass `@use` / `@forward` modules and explicit variant classes in HTML. Avoid deprecated Sass `@import` globs and chained `@extend` rules in new codebases unless maintaining an existing legacy Sass setup.
-
----
-
-## 5. Terminology Comparison (RSCSS, BEM, and SMACSS)
-
-| Concept | RSCSS | BEM | SMACSS |
-|---|---|---|---|
-| UI Block | Component (`.site-search`) | Block (`.site-search`) | Module |
-| Internal Part | Element (`> .field`) | Element (`.site-search__field`) | Sub-Component |
-| Style Modifier | Variant (`.-full`) | Modifier (`.site-search--full`) | Sub-Module / State |
-| Layout Wrapper | Layout (`.article-list > .article-card`) | Mix / Parent Block | Layout |
-| Utility Override | Helper (`._unmargin`) | Utility | State / Helper |
-
----
-
-## 6. Sources
-
-- Rico Sta. Cruz. [*RSCSS (Reasonable System for CSS Stylesheet Structure)*](https://ricostacruz.com/rscss/).

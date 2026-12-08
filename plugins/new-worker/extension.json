@@ -1,4 +1,4 @@
 {
   "name": "new-worker",
-  "description": "Harness-agnostic agent execution bundle covering operational safety gates, Mode 1 chat flow, host-native artifact workflows, incremental Git hygiene, bulk questioning (new::ask), project-first coding and skeleton-first workflows (new::code), Practical Software STE documentation (new::docs), IDE MCP routing and server guides (new::tools-ide), and two-layer repository orientation and living maps (new::project-scout with prescan, doctor, sync, and check CLI)."
+  "description": "Lean agent execution plugin covering repo-first KISS coding and doc comments (new::code), safety and premise checks, incremental Git, multi-round questioning (new::ask), JetBrains IDE MCP guides (new::tools-ide), and read-only repo orientation and living maps (new::project-scout)."
 }

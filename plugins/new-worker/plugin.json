@@ -1,13 +1,12 @@
 {
   "name": "new-worker",
   "displayName": "new-worker",
-  "version": "3.5.0",
-  "description": "Harness-agnostic agent execution bundle covering operational safety gates, Mode 1 chat flow, host-native artifact workflows, incremental Git hygiene, bulk questioning (new::ask), project-first coding and skeleton-first workflows (new::code), Practical Software STE documentation (new::docs), IDE MCP routing and server guides (new::tools-ide), and two-layer repository orientation and living maps (new::project-scout with prescan, doctor, sync, and check CLI).",
+  "version": "4.0.0",
+  "description": "Lean agent execution plugin covering repo-first KISS coding and doc comments (new::code), safety and premise checks, incremental Git, multi-round questioning (new::ask), JetBrains IDE MCP guides (new::tools-ide), and read-only repo orientation and living maps (new::project-scout).",
   "repository": "https://github.com/NewfolderGames/.agents",
   "suggestedPrompts": [
     "Run a multi-round new::ask planning interview before implementing a complex feature",
-    "Scaffold a new module skeleton-first with native doc comments and incremental commits using new::code",
-    "Write or review technical documentation and rationale comments using new::docs",
-    "Orient in this repository with new::project-scout (full or sync-delta) or run scout_prescan.py doctor and check"
+    "Scaffold a new module skeleton-first with native doc comments using new::code",
+    "Orient in this repository or initialize res/docs living maps with new::project-scout"
   ]
 }

@@ -10,7 +10,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from scout import CONFIG_SCHEMA_VERSION, ensure_supported_python
 
-# Hard secret exclusion lists matching rules/AGENTS.md Section 1.2 item 1.
+# Hard secret exclusion lists matching rules/AGENTS.md.
 ALLOWED_ENV_TEMPLATES = frozenset({".env.example", ".env.sample", ".env.template"})
 ALLOWED_APPSETTINGS_TEMPLATES = (".example.json", ".sample.json", ".template.json")
 SECRET_EXTENSIONS = frozenset(

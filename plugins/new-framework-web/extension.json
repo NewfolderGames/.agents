@@ -1,4 +1,4 @@
 {
   "name": "new-framework-web",
-  "description": "Web frontend framework and stylesheet guidelines, including RSCSS conventions for scalable CSS and SCSS architecture."
+  "description": "Web frontend stylesheet conventions, including RSCSS (new::rscss) when requested or already used in a repository."
 }
